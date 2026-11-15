@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,graphicx,geometry}
+\geometry{margin=2.4cm}
+\title{Control del ángulo de la puerta a 12 V\\Sintonización y evaluación del PID a 30 grados}
+\author{Desarrollo para el informe final}\date{}
+\begin{document}\maketitle
+\section{Objetivo y diagnóstico experimental}
+Como referencias iniciales de sintonización se eligieron un sobreimpulso máximo del 10\% y establecimiento al 2\% en un máximo de 2 s. La rúbrica solicita justificar la sintonización, medir las respuestas y comparar al menos tres controladores en la planta. Este capítulo desarrolla el PID.
+
+Las tres curvas de la caracterización a 12 V se obtuvieron con PWM 255. La línea roja indica el promedio final de $54.82^\circ$. La curva negra simula la dinámica mecánica. Para diagnosticar el PID se recuperaron por separado las 516 filas de la última activación del chat \emph{Modelo matemático del sistema (1)}, en \texttt{pid\_anterior\_30.csv}. Con referencia de $30^\circ$, la puerta llegó a $47.66^\circ$. Las últimas 155 muestras tuvieron media $30.1167^\circ$ y extremos $26.48^\circ$ y $35.02^\circ$. El PWM alcanzó 255 cinco veces. La versión anterior retenía el mando y reiniciaba la derivada dentro de la banda; si la puerta aún se movía, podía continuar con ese mando hasta el umbral de salida. La telemetría disponible no permite atribuir toda la oscilación a un único mecanismo.
+
+\section{Modelo que relaciona PWM y ángulo}
+El informe de avance describe la identificación mecánica. Los tres CSV a 12 V y el script \texttt{vent\_exp.m} actualizan la ganancia. En equilibrio el par aerodinámico compensa al de la gravedad. Con $mgd=0.001174$ N\,m:
+\begin{align}
+\theta_{\max}&=54.82\,\pi/180\simeq0.9568\ {\rm rad},\\
+\tau_{\max}&=mgd\sin\theta_{\max}\simeq0.000960\ {\rm N\,m},\\
+K_u&=\tau_{\max}/255\simeq3.7632\,10^{-6}\ {\rm N\,m/cuenta}.
+\end{align}
+El valor antes del redondeo del par es $3.76321401\,10^{-6}$. La derivada de $mgd\sin\theta$ respecto del ángulo en radianes da la rigidez local. Para $J=1.268\,10^{-5}$ kg\,m$^2$ y $b=2.739\,10^{-5}$ N\,m\,s/rad de los scripts de caracterización:
+\begin{align}
+K_\theta&=0.001174\cos(\pi/6)\simeq0.0010167\ {\rm N\,m/rad},\\
+J\Delta\ddot\theta+b\Delta\dot\theta+K_\theta\Delta\theta&=K_u\Delta u,\\
+(Js^2+bs+K_\theta)\Delta\Theta&=K_u\Delta U,\\
+G_{\rm mec}(s)&=\frac{180}{\pi}\frac{K_u/J}{s^2+(b/J)s+K_\theta/J}
+\simeq\frac{17.00}{s^2+2.1601s+80.18}.
+\end{align}
+Se usaron condiciones iniciales incrementales nulas. El factor $180/\pi$ convierte la salida a grados. La relación estática teórica es $17.00/80.18\simeq0.212$ grados/cuenta. El cálculo de $K_u$ en plena escala supone proporcionalidad del par al mando. La sintonización siguiente contrasta esta pendiente con los datos próximos a la referencia e incorpora el transitorio observado del ventilador.
+
+\section{Estimación del equilibrio y del retardo efectivo}
+Para cada TXT a mando fijo se conservan las filas numéricas y se toma el tramo desde la muestra $\lfloor0.7N\rfloor+1$ hasta $N$. Con $m=N-\lfloor0.7N\rfloor$ se calcula $\bar y=\sum y_i/m$ y la desviación muestral $\sqrt{\sum(y_i-\bar y)^2/(m-1)}$. La tabla~\ref{tab:datos} presenta las cinco pruebas disponibles. El TXT de 178 está vacío.
+\begin{table}[ht]\centering\caption{Ángulo medido al final de cada prueba a PWM fijo.}\label{tab:datos}
+\begin{tabular}{rrrr}\toprule PWM & Muestras totales & Media ($^\circ$) & Desviación ($^\circ$)\\\midrule
+150&92&25.075&0.795\\160&124&28.534&0.464\\170&161&28.913&0.671\\180&202&31.087&1.051\\190&170&33.645&1.274\\\bottomrule\end{tabular}\end{table}
+Los niveles de 170 y 180 encierran $30^\circ$. Al aproximar por una recta la curva entre ambos puntos se obtiene
+\begin{align}
+k&=(31.08672-28.91306)/(180-170)=0.217366\ ^\circ/{\rm cuenta},\\
+30&=28.91306+k(u_0-170),\\
+u_0&=170+(30-28.91306)/0.217366=175.00\ {\rm cuentas}.
+\end{align}
+El emisor interpola entre los cinco puntos de la tabla, reposo y plena escala. Por encima de $54.82^\circ$ limita la prealimentación a 255. La validación de las ganancias se centra en $30^\circ$.
+
+Para la sintonización se aproxima el arranque como $G(s)=ke^{-Ls}/(1+Ts)$. La respuesta normalizada después del retardo es $f=1-\exp[-(t-L)/T]$. Por tanto $\ln(1-f)=-(t-L)/T$ y $t=L-T\ln(1-f)$. En $f_1=0.283\simeq1-e^{-1/3}$ y $f_2=0.632\simeq1-e^{-1}$ resulta $t_1\simeq L+T/3$, $t_2\simeq L+T$. La resta da $t_2-t_1\simeq 2T/3$ y, despejando,
+\begin{equation}T\simeq1.5(t_2-t_1),\qquad L\simeq t_2-T.\end{equation}
+Los TXT empiezan con una muestra de 162 cuentas. Se toma la primera fila como origen y se reconstruye el tiempo con 0.1 s nominales entre filas. Para cada fracción, el umbral angular es $y_f=y_1+f(\bar y-y_1)$. Entre las muestras consecutivas $a,b$, el instante es $t_a+0.1(y_f-y_a)/(y_b-y_a)$. Por ejemplo, a 170 cuentas el primer umbral es $0.18+0.283(28.91306-0.18)=8.311^\circ$. El cruce entre $5.45^\circ$ a 0.6 s y $12.55^\circ$ a 0.7 s ocurre a $0.6+0.1(8.311-5.45)/(12.55-5.45)=0.6403$ s. Aplicando el mismo procedimiento:
+\begin{align}
+(t_1,t_2)_{170}&=(0.64030,0.79413)\ {\rm s},&
+(T,L)_{170}&=(0.23075,0.56339)\ {\rm s},\\
+(t_1,t_2)_{180}&=(0.63761,0.80476)\ {\rm s},&
+(T,L)_{180}&=(0.25074,0.55402)\ {\rm s}.
+\end{align}
+Promediar las dos estimaciones da $T=0.240744$ s y $L=0.558706$ s. El retardo efectivo incluye la puesta en movimiento del ventilador y el desfase del registro. Usar esta dinámica para pequeñas correcciones con el ventilador girando es una aproximación pendiente de verificación.
+
+\section{Cálculo del PID filtrado}
+Se elige una respuesta objetivo $H=e^{-Ls}/(1+\lambda s)$ con $\lambda=0.80$ s, valor de diseño mayor que el retardo estimado para moderar el esfuerzo de corrección. La síntesis por modelo reducido con retardo tiene antecedentes en \cite{skoge}. De $H=CG/(1+CG)$ se despeja el regulador:
+\begin{align}
+H+HCG&=CG,&H&=CG(1-H),\\
+C&=\frac H{G(1-H)}=\frac{1+Ts}{k(1+\lambda s-e^{-Ls})}.
+\end{align}
+Sustituimos $e^{-Ls}\simeq(1-Ls/2)/(1+Ls/2)$ (Padé de primer orden). Al multiplicar arriba y abajo por $1+Ls/2$ y expandir el denominador se obtiene
+\begin{align}
+(1+\lambda s)(1+Ls/2)-(1-Ls/2)&=(\lambda+L)s+\lambda Ls^2/2,\\
+T_f&=\lambda L/[2(\lambda+L)]=0.164482\ {\rm s},\\
+C(s)&=\frac{1+(T+L/2)s+(TL/2)s^2}{k(\lambda+L)s(1+T_fs)}.
+\end{align}
+La forma paralela es $K_p+K_i/s+K_ds/(1+T_fs)$. Al reunir términos sobre $s(1+T_fs)$ el numerador es $K_i+(K_p+K_iT_f)s+(K_pT_f+K_d)s^2$. Igualando los coeficientes constante, lineal y cuadrático se obtiene:
+\begin{align}
+K_i&=\frac1{0.217366(0.8+0.558706)}=3.38597\ {\rm cuentas}/(^\circ{\rm s}),\\
+K_p&=K_i(T+L/2-T_f)=3.38597(0.240744+0.279353-0.164482)
+=1.20410\ {\rm cuentas}/^\circ,\\
+K_d&=K_iTL/2-K_pT_f
+=3.38597(0.240744)(0.279353)-1.20410(0.164482)
+=0.02966\ {\rm cuentas\,s}/^\circ .
+\end{align}
+El firmware deriva la medición con signo negativo para evitar un impulso al cambiar la referencia. La prealimentación y la habilitación progresiva modifican la respuesta a la consigna respecto de $H$.
+
+\paragraph{Verificación por lugar geométrico de las raíces.}
+MATLAB grafica el LGR al variar un multiplicador auxiliar $q\ge0$ de $CG$. Con Padé y cancelando los factores estables comunes queda $CG=(1-Ls/2)/[(\lambda+L)s(1+T_fs)]$. La ecuación $1+qCG=0$ da
+\begin{equation}(\lambda+L)T_fs^2+(\lambda+L-qL/2)s+q=0.\end{equation}
+Para $q=1$ se factoriza como $(1+\lambda s)(1+Ls/2)=0$. Los polos son $-1/\lambda=-1.2500$ y $-2/L=-3.5797$. La interconexión sin simplificar incluye los modos estables adicionales $-1/T=-4.1538$ y $-2/L=-3.5797$. Esta comprobación corresponde al modelo racional nominal. La simulación usa el retardo explícito y el algoritmo discreto.
+
+\section{Implementación y ensayo numérico}
+El sensor y el envío activo operan nominalmente cada 10 ms. Con $e_n=r-y_n$, el filtro de velocidad usa el intervalo medido:
+\begin{equation}v_n=v_{n-1}+\frac{\Delta t}{T_f+\Delta t}
+\left(\frac{y_n-y_{n-1}}{\Delta t}-v_{n-1}\right).\end{equation}
+La tara se realiza al encender con la puerta en reposo. Al activar se reinician la integral y la velocidad y se aplica el PWM de equilibrio. El peso de realimentación es $w=\max(0,\min(1,(t-1.20)/0.40))$. A 1.20 s el modelo ha recorrido $1-\exp[-(1.20-0.559)/0.241]\simeq93\%$ del desplazamiento. Desde 1.60 s actúa el PID completo. En una primera simulación se inició la transición a 0.56 s y se obtuvo 8.45\% de sobreimpulso y 3.03 s de establecimiento. La espera adicional reduce el error que acumula el integrador durante el arranque.
+\begin{align}
+u_*&=u_0+w(K_pe_n-K_dv_n)+I_{n-1},\\
+\delta I&=wK_i\Delta t\,e_n,\\
+I_n&=I_{n-1}+\max\{\min(0,10-u_*),\min[\delta I,\max(0,255-u_*)]\},\\
+u_n&=\operatorname{redondear}\{\max[10,\min(255,u_0+w(K_pe_n-K_dv_n)+I_n)]\}.
+\end{align}
+El incremento integral se limita al margen disponible en la dirección del error. Así el PWM puede seguir corrigiéndose al cruzar la referencia.
+
+Para reproducir el ensayo numérico se ejecuta \texttt{PID} desde la carpeta del script. Se parte de $y=0$ y mando previo cero. Con paso $h=0.01$ s se demora el mando $\mathrm{round}(L/h)=56$ pasos. La tabla estática convierte el mando demorado al ángulo objetivo $y_\infty$ y se integra exactamente el primer orden durante ese intervalo mediante $y_{n+1}=y_\infty+(y_n-y_\infty)e^{-h/T}$. La figura~\ref{fig:comparacion} muestra por separado ángulo y PWM.
+\begin{figure}[ht]\centering\includegraphics[width=.90\linewidth]{../Figuras/Comparacion_PID_30.png}
+\caption{Medición del PID anterior y predicción nominal del nuevo.}\label{fig:comparacion}\end{figure}
+
+\section{Resultados y discusión}
+Para el escalón nominal desde reposo se calcula $M_p=100\max(0,y_{\max}-30)/30$. La tolerancia es $0.02(30)=0.6^\circ$. Se busca la última muestra fuera de $[29.4,30.6]^\circ$; el tiempo de la siguiente muestra es $t_s$ si se mantiene en banda hasta el fin del registro y se observa al menos 1 s adicional. En la cola final se calculan $\bar e=\sum(30-y_i)/m$, $\mathrm{RMSE}=\sqrt{\sum(30-y_i)^2/m}$ y $A_{\rm pp}=\max y_i-\min y_i$.
+\begin{table}[ht]\centering\caption{Escalón a 30 grados y métricas de la rúbrica.}\label{tab:resultados}
+\begin{tabular}{lrr}\toprule Magnitud & PID anterior medido & PID revisado simulado\\\midrule
+Pico angular ($^\circ$)&47.66&30.21\\Sobreimpulso (\%)&58.87&0.70\\
+Establecimiento al 2\% (s)&sin establecer&1.51\\
+Error medio final ($^\circ$)&$-0.117$&0.000\\PWM máximo&255&176\\\bottomrule\end{tabular}\end{table}
+En el ensayo anterior $100(47.66-30)/30=58.87\%$, $\bar e=30-30.1167=-0.1167^\circ$, RMSE $=1.841^\circ$ y $A_{\rm pp}=35.02-26.48=8.54^\circ$. El sesgo pequeño coexistió con excursiones grandes. La tabla~\ref{tab:resultados} muestra una predicción favorable para el nuevo PID. La simulación usa la misma curva de equilibrio para la planta y la prealimentación; por construcción facilita acertar el mando estacionario. Omite turbulencia, diferencias entre ensayos, variación de tensión y pérdidas de paquetes. La precisión simulada no constituye evidencia de precisión física.
+
+\section{Procedimiento de referencia y criterio de aceptación}
+Alimentar a 12 V, reproducir distancia de 30 cm y orientación del ensayo, mantener la tracción quieta y encender con la puerta en reposo. Cargar el firmware en el emisor. Registrar tres activaciones individuales a $30^\circ$ durante al menos 30 s cada una, volviendo a reposo entre ensayos. Guardar un TXT por activación a 115200 baudios con las columnas referencia, ángulo, PWM. Anotar tensión, geometría y perturbaciones. Ejecutar \texttt{PID('ensayo1.txt')} para cada captura. Los tiempos de archivos de tres columnas suponen 10 Hz nominales; para documentar el periodo real registrar además marcas de tiempo independientes. Reportar todas las repeticiones con las métricas de la tabla, RMSE y amplitud pico a pico. Registrar cuántas repeticiones cumplen las referencias iniciales $M_p\le10\%$ y $t_s\le2$ s. Registrar por separado una perturbación repetible y medir el tiempo de recuperación desde su retiro. Para validar la aproximación incremental, medir escalones pequeños de 170 a 180 y de 180 a 170 con el ventilador girando.
+
+El nuevo PID cumple las dos metas en el modelo nominal. La decisión de aceptarlo sobre la planta depende del establecimiento y de la dispersión medidos con el firmware revisado. Los otros controladores deberán evaluarse bajo las mismas condiciones para que la comparación final sea reproducible.
+\section{Validación física a 30 grados y 30 cm}
+Se analizaron los tres archivos de la carpeta de pruebas. Cada captura contiene una referencia constante, el ángulo medido y el PWM ordenado. Las duraciones nominales son 37.7, 35.8 y 37.7 s. La tabla~\ref{tab:banco} usa el pico del registro completo y la misma ventana final del 30\% empleada para el PID anterior. El error medio se define como referencia menos medición.
+\begin{table}[ht]\centering\caption{Resultados experimentales del PID revisado.}\label{tab:banco}
+\begin{tabular}{lrrr}\toprule Magnitud & Ensayo 1 & Ensayo 2 & Ensayo 3\\\midrule
+Pico global ($^\circ$)&34.74&33.55&33.86\\
+Instante nominal del pico (s)&19.7&20.9&37.1\\
+Sobreimpulso global (\%)&15.80&11.83&12.87\\
+Establecimiento al 2\%&no observado&no observado&no observado\\
+Error medio final ($^\circ$)&0.041&$-0.074$&$-0.208$\\
+RMSE final ($^\circ$)&1.407&1.029&1.486\\
+Pico a pico final ($^\circ$)&6.02&5.21&7.40\\
+Muestras finales en banda (\%)&30.7&45.4&29.8\\
+PWM máximo&198&188&190\\\bottomrule\end{tabular}\end{table}
+Por ejemplo, para el ensayo 2, $M_p=100(33.55-30)/30=11.83\%$ y $A_{\rm pp}=32.41-27.20=5.21^\circ$. De las últimas 108 muestras, 49 están en banda, lo que da $100(49/108)=45.37\%$. La última muestra mide $32.41^\circ$, fuera de banda.
+\begin{figure}[ht]\centering\includegraphics[width=.95\linewidth]{../Figuras/PID_30_medido.png}
+\caption{Ángulo y mando de los tres ensayos físicos. Las líneas discontinuas delimitan la tolerancia de establecimiento.}\label{fig:banco}\end{figure}
+Los tres máximos de la figura~\ref{fig:banco} aparecen después de 19 s. La media final se aproxima a la consigna, y las salidas tardías impiden asignar un tiempo de establecimiento en la banda inicial. Frente al registro anterior, baja el RMSE final en los tres ensayos y desaparece la saturación superior. En el ensayo 1 el ángulo inicial fue $-2.88^\circ$ y el PWM medio final fue 189.83 cuentas, frente a 180.81 y 181.96 en los otros dos ensayos, que comenzaron en cero. Conviene verificar la tara antes de atribuir esa diferencia al controlador. Las series de lazo cerrado por sí solas no separan los efectos del flujo, la medición y la dinámica del actuador. Para la siguiente sintonización se requiere medir la respuesta incremental con el ventilador ya girando bajo la misma geometría. Las metas iniciales son orientativas. Como análisis de sensibilidad, en el último 30\% de las muestras, las fracciones dentro de $\pm2^\circ$ fueron 81.6\%, 96.3\% y 80.7\%. Dentro de $\pm3^\circ$ fueron 98.2\%, 100\% y 95.6\%. Estas bandas ilustran el efecto de la tolerancia sobre la evaluación; la tolerancia funcional se debe definir según el uso de la puerta.
+\section{Reproducción numérica de las ganancias conservadas}
+En la prueba comparativa se ensayó también media ganancia integral desde $35^\circ$. Tras cuatro pasadas (habitual, reducida, reducida, habitual) se conservó la sintonización original. Las ganancias se identifican con los registros a PWM fijo recogidos cerca de $30^\circ$ y se validan por separado entre 30 y 50 grados.
+
+Para 170 cuentas se toman las filas numéricas 113 a 161. Para 180 cuentas se toman las filas 142 a 202. Así, $\bar y_{170}=1416.74/49=28.91306122$ y $\bar y_{180}=1896.29/61=31.08672131$. Las amplitudes respecto de las lecturas iniciales son $28.91306122-0.18=28.73306122$ y $31.08672131-0.48=30.60672131$ grados. Multiplicar cada amplitud por 0.283 y 0.632 y sumar el ángulo inicial produce los cuatro umbrales. Sus interpolaciones son
+\begin{align}
+t_{1,170}&=0.6+0.1(8.311456-5.45)/(12.55-5.45)=0.64030220,\\
+t_{2,170}&=0.7+0.1(18.339295-12.55)/(18.70-12.55)=0.79413487,\\
+t_{1,180}&=0.6+0.1(9.141702-6.31)/(13.84-6.31)=0.63760561,\\
+t_{2,180}&=0.8+0.1(19.823448-19.64)/(23.49-19.64)=0.80476488 .
+\end{align}
+Todos los tiempos están en segundos. Conservando la precisión hasta la última operación se obtiene $k=0.2173660087$, $T=0.2407439588$, $L=0.5587059176$, $T_f=0.1644817794$, $K_i=3.3859684119$, $K_p=1.2041016246$ y $K_d=0.2277149666-0.1980527778=0.0296621887$. Las constantes del emisor son estos valores redondeados a cinco decimales.
+\begin{thebibliography}{9}
+\bibitem{proyecto} Proyecto de Control. Informe de avance, secciones 4 y 5; registros PWM y de lazo cerrado; caracterización del ventilador actualizada a 12 V.
+\bibitem{rubrica} Universidad Santiago de Cali, Facultad de Ingeniería. Proyecto de Control, rúbrica de entrega final, secciones 2 y 3.
+\bibitem{skoge} S. Skogestad. Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13 (2003), 291--309. DOI 10.1016/S0959-1524(02)00062-8.
+\end{thebibliography}
+\end{document}
+
+
+

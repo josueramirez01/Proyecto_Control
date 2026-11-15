@@ -1,0 +1,2 @@
+controlador,referencia_deg,duracion_activa_s,muestras_activas,ventana_final_s,angulo_medio_deg,error_medio_deg,RMSE_deg,pwm_medio,pico_pico_final_deg,maximo_deg,establecimiento_2deg_observado_s,permanencia_posterior_s
+Atraso,30,26.7,268,10,32.5538613861,-2.5538613861,2.6216950907,123.7425742574,2.44,52.82,26.6,0.1

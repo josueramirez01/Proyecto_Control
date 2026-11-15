@@ -1,0 +1,76 @@
+Para diseñar el compensador de adelanto se estudió cómo cambia el ángulo de la puerta cuando el ventilador ya está en marcha y se modifica ligeramente su mando. En estas condiciones, el compensador utiliza la diferencia entre el ángulo solicitado y el medido para corregir el PWM que sostiene la puerta en equilibrio. El registro completo 002422 contiene cuatro escalones de cinco cuentas en el intervalo 185--195 PWM. Se calculó cada nivel final como la media de las últimas 100 muestras. Para los extremos se obtuvo
+\begin{equation}
+ k=(41.1481-34.6332)/(195-185)=0.65149\ ^\circ/\mathrm{cuenta}.
+\end{equation}
+Para cada transición se tomó como origen la primera fila del nuevo mando. Sean $y_{0j}$ la media de las 100 muestras anteriores y $A_j=\bar y_{fj}-y_{0j}$. Se aproximó la respuesta mediante $\hat y_j(t)=y_{0j}+A_j[1-\exp(-\max(t-L,0)/\tau)]$. Los pares $(y_{0j},\bar y_{fj})$ fueron $(36.2516,41.1481)$, $(41.1481,36.2122)$, $(36.2122,34.6332)$ y $(34.6332,36.4178)$ grados. Se minimizó
+\begin{equation}
+ J(\tau,L)=\sum_{j=1}^4\sum_{i=1}^{30}[y_{ji}-\hat y_j(t_{ji})]^2
+\end{equation}
+con $L=0,0.02,\ldots,0.80$ s y $\tau=0.10,0.12,\ldots,4.00$ s. El mínimo fue $183.96$ grados cuadrados, con $\tau=1.96$ s y $L=0$ s. El error RMS de ajuste fue $\sqrt{183.96/120}=1.24^\circ$. El retardo quedó en el borde inferior de la búsqueda y los registros tienen resolución temporal nominal de 0.1 s. El modelo nominal local es $G(s)=0.65149/(1+1.96s)$.
+
+Sean $\Delta u=u-u_0$ y $\Delta\theta=\theta-\theta_0$ los cambios respecto del equilibrio previo al escalón. La aproximación de primer orden con el retardo nominal obtenido satisface $\tau\,d\Delta\theta/dt+\Delta\theta=k\Delta u$. Con $\Delta\theta(0)=0$, la transformación de Laplace da $\tau s\Delta\Theta(s)+\Delta\Theta(s)=k\Delta U(s)$. Al factorizar y dividir se obtiene
+\[
+ G(s)=\frac{\Delta\Theta(s)}{\Delta U(s)}=\frac{k}{\tau s+1}
+ =\frac{0.65149}{1.96s+1}.
+\]
+Para un escalón constante de amplitud $\Delta u$, la solución es $\Delta\theta(t)=k\Delta u(1-e^{-t/\tau})$. A $t=\tau=1.96$ s, la fracción alcanzada del cambio final es $1-e^{-1}=0.6321$.
+
+\paragraph{Diseño mediante la respuesta en frecuencia (Bode).} El diseño sigue el procedimiento de compensación por respuesta en frecuencia \cite{ctms}. Sea $\mathcal{L}(s)=C(s)G(s)$ la función de lazo abierto con realimentación unitaria negativa. La frecuencia de cruce satisface $|\mathcal{L}(j\omega_c)|=1$ y el margen de fase es $180^\circ+\angle\mathcal{L}(j\omega_c)$. Este planteamiento permite elegir la banda de corrección y evaluar el efecto del retardo identificado en cada ensayo.
+Se seleccionó un cruce $\omega_c=1$ rad/s como compromiso inicial entre rapidez y amplificación de las fluctuaciones. Se eligió un aporte moderado de fase $\phi_m=20^\circ$ en ese cruce. Ambas magnitudes son decisiones de diseño. Para $C(s)=K_c(1+Ts)/(1+\alpha Ts)$, la fase es $\phi(\omega)=\arctan(\omega T)-\arctan(\omega\alpha T)$. Con $x=\omega T$, la condición de máximo es
+\begin{align}
+ 0&=1/(1+x^2)-\alpha/(1+\alpha^2x^2),\\
+ 1-\alpha&=\alpha(1-\alpha)x^2,\qquad x=1/\sqrt{\alpha}.
+\end{align}
+Al sustituir este valor en la diferencia de ángulos se obtiene $\sin\phi_m=(1-\alpha)/(1+\alpha)$. Despejando y colocando el máximo en el cruce,
+\begin{align}
+ \alpha&=(1-\sin20^\circ)/(1+\sin20^\circ)=0.490291,\\
+ T&=1/(\omega_c\sqrt{\alpha})=1.428148\ {\rm s},&
+ F&=\alpha T=0.700208\ {\rm s}.
+\end{align}
+A esta frecuencia, la magnitud de la red sin $K_c$ es $1/\sqrt{\alpha}$. Se impone $|CG|=1$, por lo que
+\begin{align}
+ 1&=K_c\,\frac{1}{\sqrt{\alpha}}\frac{k}{\sqrt{1+(\omega_c\tau)^2}},\\
+ K_c&=\sqrt{\alpha}\sqrt{1+1.96^2}/0.65149=2.364904\ {\rm cuentas}/^\circ.
+\end{align}
+El compensador resultante es
+\begin{equation}
+ C(s)=2.364904\,\frac{1+1.428148s}{1+0.700208s}.
+\end{equation}
+El cero está en $z_c=-1/T=-0.7002\,\mathrm{s}^{-1}$ y el polo en $p_c=-1/F=-1.4281\,\mathrm{s}^{-1}$. Para el modelo nominal y $\omega_c=1$ rad/s, las condiciones de magnitud y fase se comprueban mediante
+\begin{align}
+ |G(j1)|&=\frac{0.65149}{\sqrt{1+1.96^2}}\simeq 0.2961,\\
+ |C(j1)|&=2.364904\frac{\sqrt{1+1.428148^2}}{\sqrt{1+0.700208^2}}\simeq3.377,\\
+ |\mathcal{L}(j1)|&\simeq 3.377(0.2961)\simeq1,\\
+ \angle\mathcal{L}(j1)&=20^\circ-\arctan(1.96)=-42.97^\circ,\\
+ \mathrm{MF}_1&=180^\circ-42.97^\circ=137.03^\circ .
+\end{align}
+Los $20^\circ$ corresponden a la fase aportada por la red en el cruce elegido. El margen incluye además la fase propia de la planta.
+
+\paragraph{Sensibilidad a la dinámica identificada.}
+El ajuste a las tres transiciones disponibles en el registro 000430 dio $G_2(s)=0.65098e^{-0.20s}/(1+0.86s)$. Una cancelación exacta del polo nominal exigiría un cero en $-1/1.96=-0.5102\,\mathrm{s}^{-1}$; en el segundo modelo se requeriría un cero en $-1/0.86=-1.1628\,\mathrm{s}^{-1}$. Esa variación motivó ubicar el cero mediante el aporte de fase y comprobar el mismo compensador en ambos modelos. Para el segundo ensayo se resuelve la condición de cruce
+\begin{equation}
+ 1=\frac{2.364904(0.65098)\sqrt{1+(1.428148\omega)^2}}
+ {\sqrt{1+(0.700208\omega)^2}\sqrt{1+(0.86\omega)^2}},
+ \qquad \omega_{c2}\simeq3.2103\ {\rm rad/s}.
+\end{equation}
+El retardo tiene magnitud unitaria y aporta una fase de $-0.20\omega$ radianes. Evaluando las arcotangentes en grados y convirtiendo la contribución del retardo a grados, se obtiene
+\begin{align}
+ \mathrm{MF}_2={}&180^\circ+\arctan(T\omega_{c2})-\arctan(F\omega_{c2})\notag\\
+ &-\arctan(0.86\omega_{c2})-0.20\omega_{c2}(180^\circ/\pi)
+ \simeq84.80^\circ.
+\end{align}
+En un diseño por lugar geométrico de las raíces (LGR), la especificación inicial sería un polo deseado de lazo cerrado $s_d$. La ecuación característica $1+\mathcal{L}(s_d)=0$ exige simultáneamente $|\mathcal{L}(s_d)|=1$ y $\angle\mathcal{L}(s_d)=(2m+1)180^\circ$, con $m$ entero. En el diseño adoptado, la condición de magnitud se evaluó en $j\omega_c$ y la fase se empleó para determinar el margen. Los márgenes calculados caracterizan los modelos continuos identificados en los dos ensayos.
+
+Para implementar la red se aplicó la aproximación bilineal de Tustin \cite{tustinMW}. Con periodo $h=0.010$ s se sustituye $s=(2/h)(1-z^{-1})/(1+z^{-1})$. Al multiplicar numerador y denominador por $h(1+z^{-1})$ se obtiene
+\begin{equation}
+ C(z)=K_c\,\frac{(h+2T)+(h-2T)z^{-1}}{(h+2F)+(h-2F)z^{-1}}.
+\end{equation}
+Si $v$ representa el mando incremental, el producto cruzado y el despeje de la muestra actual dan
+\begin{align}
+ (h+2F)v_k&=(2F-h)v_{k-1}+K_c[(h+2T)e_k+(h-2T)e_{k-1}],\\
+ v_k&=0.985820v_{k-1}+4.806042e_k-4.772507e_{k-1}.
+\end{align}
+El mando total es la suma de la prealimentación de equilibrio y $v_k$, redondeada y limitada al intervalo del actuador. Para un periodo variable se emplea la primera ecuación con el intervalo medido. El diseño se identifica con los escalones entre aproximadamente 35 y 41 grados. La comparación experimental presenta las dos pasadas de seguimiento entre 30 y 50 grados.
+
+\paragraph{Alcance de la regulación.}
+La red de adelanto tiene ganancia estática finita, $C(0)=2.364904$ cuentas por grado. En régimen permanente, su corrección satisface $v_\infty=C(0)e_\infty$. Si al cambiar la distancia se modifica el mando requerido para sostener la puerta, aparece un error que permite mantener esa corrección. Aumentar la ganancia puede reducir el error, pero también modifica el transitorio y la sensibilidad a las fluctuaciones. La ganancia finita de la red y de la planta alrededor de un equilibrio implica que este diseño no garantiza error nulo ante variaciones constantes de la fuerza aerodinámica. La evaluación experimental a corta distancia se presenta en resultados.

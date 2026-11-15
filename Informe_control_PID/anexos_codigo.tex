@@ -1,0 +1,15 @@
+\section{Código de los controladores y organización del anexo digital}
+Los listados siguientes corresponden a los módulos de la versión final. Se conserva un programa común del emisor con selección de controlador y tres carpetas independientes para sus implementaciones. La carpeta \path{evidencia/Version_final} contiene el emisor, el receptor y las interfaces; la carpeta histórica de comparación conserva la versión asociada a sus ensayos. Esta separación permite distinguir la implementación utilizada al adquirir los datos de las ampliaciones posteriores de interacción y visualización.
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,numbers=left,numberstyle=\tiny,numbersep=7pt,frame=single,tabsize=2,literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+\lstinputlisting[language=C++,caption={PID con filtro de derivada y limitación de la integral.}]{evidencia/Version_final/Proyecto_Control_emisor/src/controladores/01_PID/PID.h}
+\lstinputlisting[language=C++,caption={Compensador de adelanto discretizado mediante Tustin.}]{evidencia/Version_final/Proyecto_Control_emisor/src/controladores/02_Adelanto_de_fase/Adelanto.h}
+\lstinputlisting[language=C++,caption={Compensador de atraso discretizado mediante Tustin.}]{evidencia/Version_final/Proyecto_Control_emisor/src/controladores/03_Atraso_de_fase/Atraso.h}
+\lstinputlisting[language=C++,caption={Temporizador e interrupción de muestreo.}]{evidencia/Version_final/Proyecto_Control_emisor/src/Reloj.h}
+
+\subsection{Reproducción del análisis y operación}
+El programa MATLAB \path{comparar_tres_controladores.m} reconstruye las métricas de la campaña común a partir de los seis CSV completos, como se describe en el anexo de trazabilidad. Los registros adicionales de corta distancia se encuentran en \path{evidencia/Adelanto_5cm}. Para la comparación del adelanto se utiliza el archivo identificado como \texttt{original}; los registros de ajustes exploratorios no forman parte de la evaluación del diseño conservado.
+
+La interfaz HTML se inicia desde \path{Interfaz/HTML/Abrir_HTML.cmd} en el proyecto completo. El programa abre el servidor local y la página en el navegador. Se utiliza Chrome o Edge compatible con Web Serial. Con la puerta en reposo se enciende el emisor para realizar la tara; después se conecta desde la página, se elige la referencia y el controlador y se activa la regulación. Los pulsos de tracción modifican la distancia; para comparar controladores se mantiene la misma geometría. Al terminar se pulsa detener, se guarda el CSV y se desconecta. La exportación registra las muestras de la sesión, sin convertir la posición virtual del carro en una medición experimental.
+
+El anexo digital conserva los archivos completos del programa y no solo los fragmentos impresos. La versión de referencia compilada utiliza ESP32 Dev Module, PlatformIO con plataforma Espressif 32 7.1.3 y Arduino ESP32 2.0.17. La compilación comprueba la construcción del programa; no reemplaza la verificación física de sensores, alimentación y actuadores.

@@ -1,0 +1,29 @@
+\subsection{Geometría y parámetros de la construcción}
+La construcción se divide en la estructura de la puerta y el carro que genera el flujo. La estructura utiliza madera y balso; la puerta es una lámina de icopor de 16.8 cm por 9.7 cm y 1 cm de espesor. El eje se sitúa aproximadamente 1 cm por debajo del borde superior. El avance documenta el diseño de la pista en Onshape, su impresión 3D y la integración de la electrónica en una PCB \cite{proyecto}. El carro incorpora un motor de tracción, el ventilador, el receptor ESP32, el puente TB6612, alimentación por baterías y un convertidor DC--DC. La tensión de la campaña empleada para actualizar la ganancia del ventilador fue 12 V.
+
+Para conservar el origen de los parámetros mecánicos, se retoman las dimensiones y la masa aproximada utilizadas en el avance. Con largo $l=0.168$ m, ancho $a=0.097$ m, espesor $h=0.01$ m y densidad adoptada $\rho=10$ kg/m$^3$, se obtiene
+\begin{align}
+A&=la=0.168(0.097)=0.016296\ {\rm m^2},\\
+V&=Ah=0.016296(0.01)=1.6296\,10^{-4}\ {\rm m^3},\\
+m&=\rho V=1.6296\,10^{-3}\ {\rm kg},\\
+d&=l/2-0.01=0.074\ {\rm m}.
+\end{align}
+La identificación y los scripts conservaron la masa redondeada del avance, $m=1.62\,10^{-3}$ kg. Para esa masa, el teorema de ejes paralelos \cite{sears2018} da
+\begin{align}
+J_{\rm CM}&=ml^2/12=3.81024\,10^{-6}\ {\rm kg\,m^2},\\
+md^2&=1.62\,10^{-3}(0.074)^2=8.87112\,10^{-6}\ {\rm kg\,m^2},\\
+J&=J_{\rm CM}+md^2=1.268136\,10^{-5}\ {\rm kg\,m^2},\\
+mgd&=1.62\,10^{-3}(9.8)(0.074)=0.001174824\ {\rm N\,m}.
+\end{align}
+Se mantuvieron los valores numéricos adoptados en los scripts, $J=1.268\,10^{-5}$ kg\,m$^2$ y $mgd=0.001174$ N\,m, para conservar la correspondencia con el diseño implementado. La densidad y la distribución uniforme de masa son aproximaciones; no corresponden a una nueva pesada de la puerta.
+
+El avance planteó la dependencia de la fuerza aerodinámica con la velocidad del ventilador y la distancia. En esta etapa se utiliza el par efectivo identificado en función del PWM. El PWM es una orden eléctrica y no una medición de velocidad del aire ni de giro. La representación local $K_u\Delta u$ agrupa la conversión eléctrica y aerodinámica en las condiciones de identificación. Así, el modelo mecánico de segundo orden y los modelos de primer orden ajustados a la respuesta forzada describen aproximaciones distintas de la misma planta. Sus parámetros no son intercambiables entre distancias sin verificación experimental.
+
+Si se conserva la dependencia angular del par, la linealización general alrededor de $(u_0,x_0,\theta_0)$ es
+\begin{equation}
+J\Delta\ddot\theta+b\Delta\dot\theta+
+\left(mgd\cos\theta_0-\left.\frac{\partial\tau_{\rm aire}}{\partial\theta}\right|_0\right)\Delta\theta
+=\left.\frac{\partial\tau_{\rm aire}}{\partial u}\right|_0\Delta u+
+\left.\frac{\partial\tau_{\rm aire}}{\partial x}\right|_0\Delta x.
+\end{equation}
+El modelo mecánico numérico utilizado en los scripts toma $\Delta x=0$ y aproxima el par como una función local del mando, omitiendo su derivada angular explícita. Por ello, emplea $K_\theta=mgd\cos\theta_0$. Esta simplificación no es idéntica a mantener un factor $\cos\theta$ en el par aerodinámico del avance. La identificación forzada permite contrastar la respuesta resultante sin asumir que esta simplificación describa exactamente el campo de aire.

@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,booktabs,graphicx,geometry,url,longtable,listings,xcolor}
+\geometry{margin=2.4cm}
+\setcounter{tocdepth}{2}
+\renewcommand{\lstlistingname}{Listado}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\input{portada}
+\section*{Resumen}
+El proyecto estudia la regulación del ángulo de una puerta de icopor mediante el flujo de aire de un ventilador instalado en un carro móvil. Para caracterizar la planta se registraron la caída libre de la puerta y su respuesta ante cambios en el mando del ventilador. A 12 V y con el mando máximo, las tres pruebas dieron un ángulo medio final de $54.82^\circ$. A partir de los modelos obtenidos se implementaron en el emisor ESP32 tres estrategias de control: un PID con derivada filtrada, un compensador de adelanto y un compensador de atraso. Para evaluar el seguimiento se aplicó la misma secuencia de referencias a cada controlador. A $50^\circ$, la raíz del error cuadrático medio (RMSE) durante los últimos cinco segundos fue de $1.36^\circ$ con el PID, $3.76^\circ$ con el adelanto y $1.72^\circ$ con el atraso, al promediar las dos repeticiones de cada estrategia.
+La interfaz desarrollada permite seleccionar la referencia y el controlador, accionar el carro y visualizar el ángulo, el error y el PWM. Su representación tridimensional acompaña las señales medidas y distingue el movimiento estimado del carro.
+\tableofcontents
+\clearpage
+\section{Introducción}
+La puerta gira alrededor de su eje bajo la acción del peso y de la fuerza que ejerce el aire sobre su superficie. Cuando el carro se acerca o se aleja, cambia el flujo que llega a la puerta y, con él, el ángulo de equilibrio. Para regular ese ángulo, el emisor mide la posición de la puerta y ajusta el mando PWM del ventilador. La posición de la puerta es la variable controlada y el PWM es la señal de mando.
+
+En el informe de avance se describieron la construcción del montaje y la obtención de los modelos teórico y experimental \cite{proyecto}. A partir de ese trabajo, el objetivo de esta etapa es diseñar tres controladores e identificar cuál mantiene la puerta más cerca del ángulo solicitado, de acuerdo con el alcance de la entrega final \cite{rubrica}. Se estudia el seguimiento entre $30^\circ$ y $50^\circ$ y se distingue el arranque desde el reposo del retorno a una referencia con el ventilador en marcha.
+
+\section{Marco teórico}
+\subsection{Dinámica rotacional y equilibrio}
+Para una puerta rígida que gira alrededor de una bisagra, la suma de pares es igual al producto de la inercia respecto al eje por la aceleración angular \cite{sears2018}. Con $\theta$ en radianes, distancia del ventilador $x$ y distancia del centro de masa al eje $d$, el balance adoptado es
+\begin{equation}
+J\ddot\theta=\tau_{\rm aire}(u,x)-b\dot\theta-mgd\sin\theta .
+\end{equation}
+El término viscoso disipa energía y la gravedad tiende a cerrar la puerta. Alrededor de un equilibrio $\theta_0$, la pendiente gravitacional es $mgd\cos\theta_0$. Si $x$ permanece fijo, pequeños cambios de mando pueden representarse mediante una ganancia local. Un cambio de distancia altera el punto de equilibrio.
+
+\subsection{Identificación y regulación}
+En una oscilación libre subamortiguada, la relación entre dos crestas positivas consecutivas permite estimar el amortiguamiento. En una respuesta forzada, la pendiente de la curva ángulo--PWM describe la sensibilidad estática y el tiempo de respuesta describe la dinámica. En el lazo cerrado, la acción proporcional responde al error actual, la integral acumula el error persistente y la derivada sobre la medición se opone al movimiento angular. Filtrar la derivada limita su sensibilidad a variaciones rápidas. La síntesis con un modelo reducido y retardo permite fijar explícitamente la rapidez nominal del lazo \cite{skoge}.
+
+\section{Metodología}
+\subsection{Construcción, instrumentación y adquisición}
+La planta utiliza un marco de madera, una puerta liviana de icopor y un encoder magnético MT6701 acoplado al eje. El carro aloja el ventilador y el circuito de potencia. La figura~\ref{fig:montaje} reúne fotografías de la primera entrega. El emisor lee el encoder por I\textsuperscript{2}C, calcula el PWM y transmite la orden por ESP-NOW. El receptor acciona el ventilador mediante el TB6612 y dispone de un tiempo de espera de 500 ms para desactivar la salida si deja de recibir comandos. El mando de tracción permite variar la distancia. Durante las comparaciones automáticas se ordenó tracción cero.
+\begin{figure}[ht]\centering
+\includegraphics[height=3.3cm,width=.28\linewidth,keepaspectratio]{M.jpeg}\quad
+\includegraphics[height=3.3cm,width=.28\linewidth,keepaspectratio]{Carro.jpeg}\quad
+\includegraphics[height=3.3cm,width=.28\linewidth,keepaspectratio]{PCB.jpeg}
+\caption{Estructura, carro y electrónica del prototipo, de izquierda a derecha. Fotografías del informe de avance.}\label{fig:montaje}
+\end{figure}
+
+\input{construccion_final}
+
+\subsection{Respuesta libre}
+Se soltó la puerta y se registró el ángulo en función del tiempo. Después del primer cruce por cero se identificaron dos crestas positivas superiores a un grado. Del archivo \texttt{datos\_puerta.csv} se obtienen $8.13^\circ$ a 6.063 s y $3.54^\circ$ a 6.833 s. Para $J=1.268\,10^{-5}$ kg\,m$^2$, tomado del avance, el cálculo es
+\begin{align}
+T_d&=6.833-6.063=0.770\ {\rm s},&
+\delta&=\ln(8.13/3.54)\simeq0.831,\\
+\zeta&=\delta/\sqrt{4\pi^2+\delta^2}\simeq0.131,&
+\omega_d&=2\pi/T_d\simeq8.16\ {\rm rad/s},\\
+\omega_n&=\omega_d/\sqrt{1-\zeta^2}\simeq8.23\ {\rm rad/s},&
+b&=2\zeta\omega_nJ\simeq2.74\,10^{-5}\ {\rm N\,m\,s/rad}.
+\end{align}
+El cociente de amplitudes es adimensional, por lo que el cálculo admite las dos crestas en grados. La figura~\ref{fig:libre} muestra el registro utilizado.
+\begin{figure}[ht]\centering\includegraphics[width=.75\linewidth]{caida.png}
+\caption{Respuesta libre utilizada para identificar la fricción viscosa.}\label{fig:libre}\end{figure}
+
+\subsection{Condiciones de caracterización del ventilador}
+El avance consignó $64.69^\circ$ y $K_u=4.162\,10^{-6}$ N\,m/cuenta para la caracterización histórica a 9 V bajo carga. Para el diseño del PID se empleó la campaña posterior a 12 V, con distancia nominal de 30 cm. Se aplicaron 255 cuentas y se promedió el tramo final de cada prueba según \texttt{vent\_exp.m}. Para los tres registros de 1000 muestras, el script toma desde la muestra 700 hasta la 1000, ambas incluidas. Las medias fueron $54.7484^\circ$, $54.1050^\circ$ y $55.6207^\circ$. Su promedio, $54.8247^\circ$, se utiliza para calcular el par y la ganancia de plena escala. Comparar campañas requiere considerar también geometría, tensión bajo carga y posición del sensor.
+
+\subsection{Controlador 1. PID con derivada filtrada}
+\input{diseno}
+
+\subsection{Protocolo de validación}
+Se evaluó primero un arranque por captura a $30^\circ$. Para la comparación posterior se probaron dos ajustes del mismo PID. El ajuste A usa las ganancias derivadas. El ajuste B conserva $K_p$ y $K_d$ y reduce linealmente $K_i$ a la mitad entre 30 y 35 grados. Cada pasada recorrió $30,35,40,50,35,30^\circ$ durante 40 s por referencia, en orden de ajustes A--B--B--A. Se registraron el tiempo del emisor, referencia, medición y mando. En cada tramo se calcularon el error medio firmado, el RMSE, el intervalo máximo--mínimo y la fracción de muestras dentro de $\pm3^\circ$. Se utilizó la ventana de los últimos 20 s para comparar regulación sostenida. En los arranques anteriores se conservó la ventana final del 30\,\% definida para aquella campaña. La primera entrada en banda mide rapidez de llegada; el establecimiento exige permanecer dentro de ella hasta el fin del registro.
+
+\subsection{Controlador 2. Compensador de adelanto de fase}
+\input{adelanto}
+\subsection{Controlador 3. Compensador de atraso por lugar geométrico de las raíces}
+\input{atraso}
+
+\input{interfaz_final}
+
+\section{Resultados}
+\input{validacion30}
+\subsection{Seguimiento de referencias y ensayo a mando fijo}
+La figura~\ref{fig:escalones} muestra la secuencia completa con el ajuste habitual. En el ascenso, la excursión final aumentó de $5.73^\circ$ a $30^\circ$ hasta $9.73^\circ$ a $40^\circ$. En este último tramo el mando máximo fue de 220 cuentas. Con mando constante de 190 cuentas la media fue $36.16^\circ$ y la excursión $7.65^\circ$. Durante los últimos 10 s de los escalones de 185 y 195 cuentas se obtuvieron medias de $34.64^\circ$ y $41.10^\circ$. La pendiente secante resultante fue $(41.10-34.64)/(195-185)=0.646^\circ$/cuenta. La estimación corresponde a una secuencia con flujo establecido; su repetibilidad queda por determinar. Los registros de identificación se describen en el anexo.
+\begin{figure}[ht]\centering\includegraphics[width=.95\linewidth]{banco.png}
+\caption{Ángulo, referencia y PWM en el banco multirreferencia. Después del retorno a 30 grados se aplicaron órdenes de PWM fijo.}\label{fig:escalones}\end{figure}
+
+\subsection{Comparación de dos ajustes del PID}
+La tabla~\ref{tab:ab} se calculó a partir de 24 tramos y 9613 muestras. A $50^\circ$, las dos pasadas con el ajuste A promediaron $50.011^\circ$ y $49.969^\circ$ y sus excursiones fueron $7.88^\circ$ y $8.70^\circ$.
+\input{tabla_ab}
+\subsection{Desplazamiento manual del carro}
+En la captura manual se obtuvieron 639 muestras a $40^\circ$ y 366 a $50^\circ$. Las medias fueron $39.98^\circ$ y $50.00^\circ$; dentro de $\pm3^\circ$ quedaron el 80.9\,\% y el 87.2\,\% de cada tramo completo. A $40^\circ$ el mando recorrió 75--210 cuentas. El operador reportó acercamientos y alejamientos. El registro carece de distancia e instantes de movimiento, por lo que el tiempo de recuperación de cada perturbación queda indeterminado.
+
+\input{comparacion_tres}
+\input{resultados_interfaz}
+
+\section{Discusión}
+La pendiente mecánica predicha cerca de $30^\circ$ es aproximadamente $0.212^\circ$/cuenta y la pendiente medida entre 170 y 180 cuentas fue $0.2174^\circ$/cuenta. El acuerdo local sustenta la escala estática. La simulación nominal predijo un establecimiento a $30^\circ$ en 1.51 s con tolerancia de $\pm0.6^\circ$; las tres pruebas físicas presentaron salidas tardías de esa banda. La curva de equilibrio compartida por el modelo y la prealimentación favorece el resultado simulado. También hay fluctuaciones con PWM fijo, de modo que los registros por sí solos no atribuyen toda la variación a la realimentación.
+
+En la comparación A--B, reducir la integral elevó la permanencia en banda a $40^\circ$, de 92.3\,\% a 95.5\,\%, y redujo el RMSE medio de 1.62 a 1.51 grados. A $50^\circ$ la permanencia fue 95.3\,\% con ambos ajustes. El cambio mostró una ventaja localizada en dos repeticiones por ajuste. El desplazamiento manual demostró seguimiento con mando variable, pero la ausencia de posiciones sincronizadas limita la atribución de cada cambio de PWM a la distancia.
+
+En el arranque, la puerta sobrepasó los $30^\circ$ en promedio $2.96^\circ$ con el PID, $8.77^\circ$ con el adelanto y $15.45^\circ$ con el atraso (tabla~\ref{tab:transitorio}). En el PID, la corrección se incorpora gradualmente al mando de equilibrio durante el arranque. El atraso, en cambio, corrigió bien el error al final de ese tramo, aunque antes llegó a abrir la puerta más de lo necesario. Por tanto, juzgar el arranque solo por el ángulo final ocultaría el mayor pico de las tres estrategias.
+
+Con el ventilador en marcha cambió la relación entre el pico y la precisión final. En la subida de 30 a 40 grados, el PID pasó la consigna en $9.82^\circ$ en promedio, frente a $7.71^\circ$ con el adelanto. En el retorno, el adelanto también produjo la menor caída por debajo de la referencia ($3.93^\circ$), aunque el PID terminó más cerca de ella en términos de RMSE. A $50^\circ$ solo el PID permaneció dentro de la banda hasta el final en las dos pasadas, desde 16.7 y 19.5 s. En la segunda, la permanencia observada fue de apenas medio segundo. El atraso redujo la desviación final frente al adelanto, pero todavía presentó salidas de banda. Este comportamiento es compatible con su mayor ganancia para correcciones lentas; los ensayos de seguimiento no miden directamente el rechazo de una perturbación de distancia.
+
+A $50^\circ$ el sesgo del adelanto cambió de signo entre repeticiones. Promediar los errores firmados ocultaría la magnitud de las desviaciones observadas en ambas pasadas. Las diferencias entre pasadas no pueden atribuirse a la alimentación con los datos disponibles, pues el registro contiene el PWM ordenado y el ángulo, pero no la tensión bajo carga.
+
+Al acercar el ventilador a unos 5 cm, el adelanto dejó la puerta $12.08^\circ$ por encima de la referencia de $30^\circ$ (tabla~\ref{tab:cercano}). El mando todavía tenía margen para disminuir, por lo que esta prueba no muestra saturación inferior. La acción de la red necesitó un error sostenido para producir la reducción del PWM. El PID ajustó el mando hasta cerca de 99 cuentas y mantuvo un error medio de $0.15^\circ$, resultado compatible con la acción integral. El atraso dejó un error medio final de $-2.55^\circ$ a la misma distancia aproximada, menor en magnitud que el del adelanto. Sin embargo, la puerta alcanzó $52.82^\circ$ durante el arranque y regresó lentamente hacia la referencia. La desviación final quedó dentro de la banda práctica de tres grados en promedio, aunque no todas las muestras pertenecieron a esa banda. La permanencia observada en la banda de $\pm2^\circ$ fue de solo 0.1 s al terminar el registro, por lo que se requiere una captura más larga para valorar el establecimiento sostenido. La distancia introduce un cambio de condiciones que debe contemplarse al valorar el alcance de cada estrategia.
+
+\section{Conclusiones}
+Se conservó el PID de ganancias fijas $K_p=1.20410$, $K_i=3.38597$, $K_d=0.02966$ y filtro $T_f=0.16448$ s. A $30^\circ$, el máximo global observado bajó de $47.66^\circ$ con el PID anterior a un intervalo de $33.55^\circ$ a $34.74^\circ$ en tres arranques. Entre 30 y 50 grados, el ajuste conservado centró la respuesta alrededor de las referencias ensayadas y mantuvo excursiones medibles. La banda práctica de $\pm3^\circ$ permite documentar la dispersión junto al error medio. El establecimiento estricto al 2\,\% continúa sin observarse en los tres arranques físicos.
+
+En la secuencia común, el PID presentó el menor RMSE final medio en los cuatro tramos. A $50^\circ$, el atraso redujo el RMSE frente al adelanto de $3.76^\circ$ a $1.72^\circ$. La comparación corresponde a dos realizaciones por estrategia y al seguimiento de referencias en este montaje.
+El adelanto evaluado presenta una limitación de precisión al variar la distancia del ventilador. El ensayo a 5 cm mostró un error sostenido de $12.08^\circ$ para la referencia de $30^\circ$, frente a $0.15^\circ$ con el PID. El atraso presentó una desviación final de $2.55^\circ$ y un transitorio con mayor apertura inicial. Su resultado ofrece una solución intermedia en precisión final bajo las condiciones medidas. Un ajuste fijo del mando para una sola geometría no demuestra regulación en todo el rango. Por ello, se conserva el diseño original del adelanto y se incorpora su discrepancia a la evaluación del proyecto.
+La interfaz reúne la selección del regulador, la referencia y las tres señales de seguimiento en una sola pantalla. La separación entre cálculo embebido y visualización permite conservar el periodo nominal de control independientemente del refresco gráfico. El modelo virtual facilita la interpretación del montaje, con la limitación de que el desplazamiento del carro y la velocidad de giro del ventilador no se miden directamente.
+
+\appendix
+\section{Trazabilidad de los datos}
+La carpeta \texttt{evidencia} contiene los TXT y CSV de las pruebas, los scripts de cálculo y una copia de los programas utilizados para la comparación. El registro \texttt{000430} contiene las tres transiciones empleadas para contrastar el modelo nominal. La repetición completa tiene sufijo \texttt{002422}; el archivo de comparación A--B tiene sufijo \texttt{231003}. Los archivos de arranque sin marcas de tiempo utilizan el periodo nominal de 0.1 s. El reloj del emisor permite analizar los tramos automáticos por tiempo medido.
+
+\input{anexo_comparacion}
+\input{anexos_codigo}
+
+\paragraph{Herramientas de apoyo.} Para la preparación de los documentos se utilizaron herramientas de inteligencia artificial. En el avance se empleó Gemini para la revisión y redacción de código LaTeX \cite{google2026gemini}. En esta etapa se utilizó Codex para apoyar la programación, la adquisición y el análisis de los registros, y la redacción del informe \cite{codexProyecto}.
+\bibliographystyle{ieeetr}
+\bibliography{referencias}
+\end{document}
+

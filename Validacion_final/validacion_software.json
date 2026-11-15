@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-11-14T23:45:30.135Z",
+  "alcance": "Pruebas de navegador con transporte simulado; no prueba física ni certificación de tiempo real",
+  "resultado": "APROBADO",
+  "comprobaciones": [
+    "Controles deshabilitados sin conexión",
+    "Selección de los tres controladores y referencia",
+    "Activación START",
+    "Órdenes de tracción y recepción de confirmación",
+    "Rechazo de referencia fuera del rango",
+    "Telemetría, estado confirmado y rechazo de tramas inválidas",
+    "Detección de reinicio del reloj del emisor",
+    "Exportación CSV con todas las muestras del registro",
+    "Renderizado del modelo para -30, 0, 30 y 70 grados",
+    "Parada STOP",
+    "Desconexión por pérdida de telemetría y bloqueo de controles",
+    "Sin errores JavaScript durante la prueba"
+  ]
+}

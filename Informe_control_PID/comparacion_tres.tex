@@ -1,0 +1,59 @@
+\subsection{Comparación experimental del PID, el adelanto y el atraso}
+Cada pasada comenzó con el ventilador desactivado y quince lecturas consecutivas dentro de $3^\circ$ del cero. Se aplicó la secuencia $30,40,50,30^\circ$, con 20 s por nivel y registro nominal cada 100 ms. Se obtuvieron seis pasadas completas de 804 muestras cada una (4824 muestras en total). El diseño y las ganancias de cada regulador se mantuvieron durante la adquisición. La distancia y la tensión de alimentación no se midieron en esta campaña.
+
+La figura~\ref{fig:tres} reúne las seis respuestas. La tabla~\ref{tab:rmse} compara la cercanía al ángulo solicitado al final de cada nivel, mientras que la tabla~\ref{tab:transitorio} recoge cuánto se pasó la puerta de la referencia y cuánto tardó en permanecer dentro de la banda.
+
+\begin{table}[ht]\centering
+\caption{RMSE angular en los últimos 5 s de cada nivel, en grados. Para cada controlador se promediaron los RMSE de sus dos repeticiones.}
+\label{tab:rmse}\begin{tabular}{lcrrrr}\toprule
+Controlador & Pasadas & Arranque 30 & Subida 40 & Subida 50 & Retorno 30\\\midrule
+PID & 2 & 0.84 & 1.62 & 1.36 & 0.98\\
+Adelanto & 2 & 2.09 & 2.87 & 3.76 & 2.00\\
+Atraso & 2 & 1.10 & 1.73 & 1.72 & 1.02\\\bottomrule
+\end{tabular}\end{table}
+Para cada ventana de $N$ muestras se calculó $\mathrm{RMSE}=\sqrt{\sum_{i=1}^{N}(r_i-\theta_i)^2/N}$. A $50^\circ$, el ángulo medio del adelanto durante los últimos cinco segundos fue $53.47^\circ$ en la primera pasada y $46.74^\circ$ en la segunda. El RMSE fue $3.70^\circ$ y $3.82^\circ$, respectivamente. La fracción de muestras finales dentro de $\pm2^\circ$, promediada entre repeticiones, fue 20.6\,\% con el adelanto, 73.5\,\% con el atraso y 86.3\,\% con el PID. La segunda pasada válida del adelanto se realizó después de recargar el receptor. Se conservaron por separado los registros interrumpidos.
+\begin{figure}[ht]\centering\includegraphics[width=.98\linewidth]{comparacion_tres.png}
+\caption{Ángulo, error y PWM ordenado en las seis secuencias. El tiempo se mide desde la primera muestra activa de cada pasada.}\label{fig:tres}\end{figure}
+
+Para medir el sobreimpulso se tomó el mayor exceso en la dirección del movimiento durante los 20 s de cada nivel. En el arranque se usó como origen el cero nominal de la puerta. Si $r_a$ y $r$ son las referencias anterior y actual, el exceso en grados y su porcentaje respecto del salto ordenado son
+\begin{equation}
+ D=\max\{0,\max_i[\operatorname{sgn}(r-r_a)(\theta_i-r)]\},
+ \qquad M_p=100D/|r-r_a| .
+\end{equation}
+Así, en el retorno de 50 a 30 grados se toma el mínimo angular. El tiempo de establecimiento $t_s$ se midió desde la primera muestra del tramo hasta la entrada en la banda $|r-\theta|\leq2^\circ$ que se mantuvo hasta el final. Se exigieron dos muestras consecutivas como mínimo para observar permanencia. Estos criterios usan como referencia el ángulo solicitado y una banda absoluta común a los cuatro tramos \cite{metricasMW}. Por la duración finita del ensayo, el valor obtenido solo describe el intervalo registrado. Como estimación del error estacionario se presenta el error final medio $\bar e_f=\sum_{i\in F}(r-\theta_i)/|F|$, donde $F$ comprende las muestras de los últimos 5 s. Un valor positivo indica que la puerta quedó por debajo de la referencia.
+
+\begin{table}[ht]\centering\small
+\caption{Mayor exceso angular medio de las dos pasadas ($D$), establecimiento observado y error final medio por repetición. El guion indica que no se observó permanencia hasta el cierre del tramo.}
+\label{tab:transitorio}
+\begin{tabular}{llrrrrr}\toprule
+& & $D$ & \multicolumn{2}{c}{$t_s$ (s)} & \multicolumn{2}{c}{$\bar e_f$ (grados)}\\
+Controlador & Tramo (grados) & (grados) & R1 & R2 & R1 & R2\\\midrule
+PID & Arranque 30 & 2.96 & 17.0 & 19.9 & 0.28 & 0.17\\
+PID & Subida 40 & 9.82 & --- & 19.4 & 0.12 & -0.03\\
+PID & Subida 50 & 5.56 & 16.7 & 19.5 & 0.00 & -0.16\\
+PID & Retorno 30 & 7.53 & 17.2 & 16.5 & 0.05 & 0.11\\
+\midrule
+Adelanto & Arranque 30 & 8.77 & 19.6 & --- & -0.32 & 3.08\\
+Adelanto & Subida 40 & 7.71 & --- & --- & -3.03 & -0.95\\
+Adelanto & Subida 50 & 4.33 & --- & --- & -3.47 & 3.26\\
+Adelanto & Retorno 30 & 3.93 & 19.6 & --- & -0.25 & 2.91\\
+\midrule
+Atraso & Arranque 30 & 15.45 & 17.7 & 18.3 & -0.05 & 0.02\\
+Atraso & Subida 40 & 9.00 & --- & 18.9 & -0.50 & -0.44\\
+Atraso & Subida 50 & 5.63 & --- & --- & -1.32 & -0.93\\
+Atraso & Retorno 30 & 5.74 & 17.2 & 19.2 & -0.14 & 0.04\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Error sostenido al acercar el ventilador}
+El 14 de noviembre se realizaron ensayos con el carro a aproximadamente 5 cm de la puerta, según la posición indicada por el operador. Se mantuvo la referencia en $30^\circ$ durante 35 s en los ensayos de adelanto y PID. El registro adicional del atraso contiene 26.7 s de control activo. En los tres casos se evaluaron los últimos 10 s de cada adquisición. Con el adelanto original, la puerta quedó en promedio en $42.08^\circ$. El error medio firmado fue $-12.08^\circ$ y el PWM medio fue 146.37 cuentas. Con el PID se obtuvieron $29.85^\circ$, un error de $0.15^\circ$ y 99.41 cuentas. La tabla~\ref{tab:cercano} resume los resultados.
+\begin{table}[ht]\centering
+\caption{Respuesta a $30^\circ$ con el carro a aproximadamente 5 cm. Ventana final de 10 s y una pasada completa por controlador.}
+\label{tab:cercano}
+\begin{tabular}{lrrrr}\toprule
+Controlador & Ángulo medio & Error medio & RMSE & PWM medio\\
+ & (grados) & (grados) & (grados) & (cuentas)\\\midrule
+Adelanto & 42.08 & -12.08 & 12.10 & 146.37\\
+PID & 29.85 & 0.15 & 0.40 & 99.41\\
+Atraso & 32.55 & -2.55 & 2.62 & 123.74\\\bottomrule
+\end{tabular}\end{table}
+La magnitud observada es consistente con el mando de equilibrio utilizado. La interpolación de la tabla a $30^\circ$ da aproximadamente 175.00 cuentas. Con el error medido, la corrección estática prevista es $2.364904(-12.0835)=-28.58$ cuentas; el mando total previsto es $175.00-28.58=146.42$ cuentas, próximo al promedio registrado de 146.37. Se trata de una estimación experimental del error sostenido en una ventana finita. En el ensayo del atraso se registraron 24 muestras previas a la activación y 268 muestras activas, con intervalos de 100 ms. El ángulo máximo fue $52.82^\circ$, equivalente a un sobreimpulso de $100(52.82-30)/30=76.07$ por ciento respecto del arranque nominal desde cero. En la ventana final, el intervalo máximo--mínimo fue $2.44^\circ$ y el 76.24\,\% de las muestras quedó dentro de $\pm3^\circ$. Según la definición usada en la comparación, la última entrada en $\pm2^\circ$ ocurrió a los 26.6 s, con solo 0.1 s de permanencia registrada. Esa observación final es demasiado breve para confirmar regulación sostenida dentro de la banda. Las duraciones distintas de las capturas también limitan la comparación del error final si todavía existe evolución lenta. El archivo original del atraso se conserva como \path{atraso_5cm_20261114.csv} junto a los ensayos de corta distancia.

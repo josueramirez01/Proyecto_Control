@@ -1,0 +1,40 @@
+{
+  "resultado": "APROBADO",
+  "tramos_comprobados": 24,
+  "muestras_comparacion": 4824,
+  "comparacion_5cm": [
+    {
+      "controlador": "PID",
+      "muestras_activas": 350,
+      "duracion_s": 34.9,
+      "media_final": 29.854356435643563,
+      "error_final": 0.14564356435643566,
+      "rmse_final": 0.4003179429472835
+    },
+    {
+      "controlador": "Adelanto",
+      "muestras_activas": 350,
+      "duracion_s": 34.9,
+      "media_final": 42.08346534653466,
+      "error_final": -12.083465346534652,
+      "rmse_final": 12.101179101375383
+    },
+    {
+      "controlador": "Atraso",
+      "muestras_activas": 268,
+      "duracion_s": 26.7,
+      "media_final": 32.55386138613861,
+      "error_final": -2.553861386138614,
+      "rmse_final": 2.621695090683669
+    }
+  ],
+  "PWM178": {
+    "muestras": 197,
+    "media_final": 30.070333333333334,
+    "desviacion_final": 1.1446914567137498,
+    "pwm_final": [
+      178.0
+    ]
+  },
+  "alcance": "Reanálisis de registros existentes; no nuevas adquisiciones físicas."
+}

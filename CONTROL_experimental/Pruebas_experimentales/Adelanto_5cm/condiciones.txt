@@ -1,0 +1,12 @@
+Calibración local de adelanto · 14 de noviembre de 2026
+Distancia indicada por el operador: aproximadamente 5 cm.
+Referencia ensayada: 30 grados. Duración: 35 s. Ventana final: últimos 10 s.
+Firmware cargado en COM9: Proyecto_Control_emisor.
+Corrección de prealimentación del controlador 2: -75.59 cuentas PWM.
+Ganancias de la red: Kc=2.364904, T=1.428148, alpha=0.490291.
+La calibración es local a esta posición y referencia. Para recuperar la tabla original, con el control apagado enviar LEADFF=0. El ajuste por comando dura hasta reiniciar; el firmware inicia con -75.59.
+Los archivos anteriores de comparación de tres controladores usan la tabla original.
+El primer ensayo PID se interrumpió ante una lectura de 86.07 grados. Se conservó como parcial. La repetición y las dos validaciones del adelanto terminaron con parada confirmada.
+
+DECISIÓN POSTERIOR: se retiró la calibración local por no cumplir el objetivo de regulación ante cambios de referencia y distancia. Firmware original del adelanto restaurado, sin corrección fija ni comando LEADFF. Los archivos corregido_r1 y corregido_r2 se conservan como ensayo exploratorio descartado. La evidencia del desempeño final del adelanto usa original_completo.csv. Para comparar a 5 cm con el PID se utiliza equilibrio_pid_repeticion_completo.csv. El atraso no se ensayó a esta distancia.
+Actualización: incorporado ensayo del atraso aportado por el operador a 5 cm, referencia 30 grados, 26.7 s activos. El archivo original es puerta_2026-11-14T23-21-13.913Z.csv. La indicación anterior de ausencia de ensayo del atraso queda superada por este registro.
