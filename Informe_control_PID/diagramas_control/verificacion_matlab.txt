@@ -1,0 +1,10 @@
+Generado con MATLAB 26.2.0.3386108 (R2026b)
+Funciones de trazado: bode y rlocus
+PID: Kp=1.204101831 Ki=3.385968342 Kd=0.029662206 Tf=0.164481794
+Adelanto: Kc=2.364903811 T=1.428148007 F=0.700207538
+Adelanto nominal: MF=137.030895 grados wc=0.999999 rad/s
+Adelanto alternativo: MF=84.804994 grados wc=3.210137 rad/s
+Atraso: K=2.977789375 z=0.718814433 p=0.100000000
+Atraso nominal: MF=86.938062 grados wc=1.071469 rad/s
+Atraso alternativo: MF=79.073616 grados wc=2.079137 rad/s
+Polos atraso: -0.800000 +/-0.350000i

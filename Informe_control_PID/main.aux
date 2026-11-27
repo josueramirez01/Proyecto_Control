@@ -1,0 +1,131 @@
+\relax 
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\catcode `"\active 
+\catcode `<\active 
+\catcode `>\active 
+\@nameuse{es@quoting}
+\babel@aux{spanish}{}
+\citation{proyecto}
+\citation{rubrica}
+\citation{sears2018}
+\citation{skoge}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introducción}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Marco teórico}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Dinámica rotacional y equilibrio}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Identificación y regulación}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Metodología}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Construcción, instrumentación y adquisición}{2}{}\protected@file@percent }
+\citation{proyecto}
+\citation{sears2018}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Estructura, carro y electrónica del prototipo, de izquierda a derecha. Fotografías del informe de avance.}}{3}{}\protected@file@percent }
+\newlabel{fig:montaje}{{1}{3}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Geometría y parámetros de la construcción}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Respuesta libre}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Respuesta libre utilizada para identificar la fricción viscosa.}}{4}{}\protected@file@percent }
+\newlabel{fig:libre}{{2}{4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Condiciones de caracterización del ventilador}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Controlador 1. PID con derivada filtrada}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.1}Modelo que relaciona PWM y ángulo}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.2}Estimación del equilibrio y del retardo efectivo}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Ángulo medido al final de cada prueba a PWM fijo.}}{5}{}\protected@file@percent }
+\newlabel{tab:datos}{{1}{5}}
+\citation{skoge}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.3}Cálculo del PID filtrado}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Verificación por lugar geométrico de las raíces.}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.4}Implementación y ensayo numérico}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Medición del PID anterior y predicción nominal del nuevo.}}{8}{}\protected@file@percent }
+\newlabel{fig:comparacion}{{3}{8}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.5}Diagramas de comprobación del PID}{9}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Bode del lazo $C_{\rm  PID}G$: comparación del retardo exacto con Padé de primer orden. La aproximación conserva el módulo del retardo, pero su fase se separa a frecuencias altas.}}{9}{}\protected@file@percent }
+\newlabel{fig:bode_pid}{{4}{9}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces LGR racional del PID al variar el multiplicador auxiliar $q$ del lazo simplificado con Padé. Las estrellas rojas indican $q=1$, con polos $-1.2500$ y $-3.5797$. Los modos estables cancelados no aparecen en este lugar reducido.}}{9}{}\protected@file@percent }
+\newlabel{fig:lgr_pid}{{5}{9}}
+\citation{ctms}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Protocolo de validación}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Controlador 2. Compensador de adelanto de fase}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Diseño mediante la respuesta en frecuencia (Bode).}{10}{}\protected@file@percent }
+\citation{tustinMW}
+\@writefile{toc}{\contentsline {paragraph}{Sensibilidad a la dinámica identificada.}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Alcance de la regulación.}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.7.1}Diagramas del compensador de adelanto}{13}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Bode del lazo con adelanto sobre el modelo nominal y el modelo alternativo. El cruce de 0 dB determina la frecuencia donde se evalúa el margen de fase.}}{13}{}\protected@file@percent }
+\newlabel{fig:bode_adelanto}{{6}{13}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces LGR del adelanto con la planta nominal al variar $q$ en $1+qC_{\rm  adelanto}G=0$. Las estrellas rojas corresponden a $q=1$, es decir, al controlador conservado. No se cambia la ganancia del firmware.}}{13}{}\protected@file@percent }
+\newlabel{fig:lgr_adelanto}{{7}{13}}
+\citation{ctms}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Controlador 3. Compensador de atraso por lugar geométrico de las raíces}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Condición de ángulo.}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Condición de magnitud.}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Predicciones de los modelos.}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ecuación para implementación digital.}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.8.1}Diagramas del compensador de atraso}{16}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces LGR del atraso construido con la condición de ángulo y magnitud. Las estrellas rojas señalan los polos de diseño para $K=2.977789$; los polos y el cero abiertos permanecen fijos mientras cambia $K$.}}{16}{}\protected@file@percent }
+\newlabel{fig:lgr_atraso}{{8}{16}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Bode del lazo con atraso para los dos modelos identificados, conservando el retardo exacto del modelo alternativo. La mayor ganancia a baja frecuencia mejora la corrección estática respecto del adelanto, dentro del alcance local del modelo.}}{16}{}\protected@file@percent }
+\newlabel{fig:bode_atraso}{{9}{16}}
+\citation{webSerial}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Interfaz gráfica e implementación temporal}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Representación del montaje.}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comprobación del programa.}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Resultados}{18}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Línea de base y predicción nominal}{18}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Escalón a 30 grados y métricas de la rúbrica.}}{18}{}\protected@file@percent }
+\newlabel{tab:resultados}{{2}{18}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Validación física a 30 grados y 30 cm}{18}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Resultados experimentales del PID revisado.}}{18}{}\protected@file@percent }
+\newlabel{tab:banco}{{3}{18}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Ángulo y mando de los tres ensayos físicos. Las líneas discontinuas delimitan la tolerancia de establecimiento.}}{19}{}\protected@file@percent }
+\newlabel{fig:banco}{{10}{19}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Seguimiento de referencias y ensayo a mando fijo}{19}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Comparación de dos ajustes del PID}{19}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Ángulo, referencia y PWM en el banco multirreferencia. Después del retorno a 30 grados se aplicaron órdenes de PWM fijo.}}{20}{}\protected@file@percent }
+\newlabel{fig:escalones}{{11}{20}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Comparación de los ajustes A y B. Promedio de dos pasadas por ajuste, últimos 20 s de cada tramo.}}{20}{}\protected@file@percent }
+\newlabel{tab:ab}{{4}{20}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Desplazamiento manual del carro}{20}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Comparación experimental del PID, el adelanto y el atraso}{20}{}\protected@file@percent }
+\citation{metricasMW}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces RMSE angular en los últimos 5 s de cada nivel, en grados. Para cada controlador se promediaron los RMSE de sus dos repeticiones.}}{21}{}\protected@file@percent }
+\newlabel{tab:rmse}{{5}{21}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Ángulo, error y PWM ordenado en las seis secuencias. El tiempo se mide desde la primera muestra activa de cada pasada.}}{21}{}\protected@file@percent }
+\newlabel{fig:tres}{{12}{21}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Mayor exceso angular medio de las dos pasadas ($D$), establecimiento observado y error final medio por repetición. El guion indica que no se observó permanencia hasta el cierre del tramo.}}{22}{}\protected@file@percent }
+\newlabel{tab:transitorio}{{6}{22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Error sostenido al acercar el ventilador}{22}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Respuesta a $30^\circ $ con el carro a aproximadamente 5 cm. Ventana final de 10 s y una pasada completa por controlador.}}{22}{}\protected@file@percent }
+\newlabel{tab:cercano}{{7}{22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Visualización y conservación de los registros}{23}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Interfaz final durante la reproducción de un registro físico del atraso. La captura documenta la visualización y no corresponde a una nueva adquisición ni a una conexión activa con el montaje.}}{23}{}\protected@file@percent }
+\newlabel{fig:interfazfinal}{{13}{23}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Registros experimentales a distancia aproximada de 5 cm y referencia de 30 grados. Una adquisición por controlador.}}{24}{}\protected@file@percent }
+\newlabel{fig:cercano_curvas}{{14}{24}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discusión}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusiones}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Trazabilidad de los datos}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Registros y código de la comparación}{26}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Identificadores de los registros completos. Cada archivo contiene 804 muestras.}}{26}{}\protected@file@percent }
+\newlabel{tab:archivos}{{8}{26}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Código de los controladores y organización del anexo digital}{27}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}PID con filtro de derivada y limitación de la integral.}{27}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}Compensador de adelanto discretizado mediante Tustin.}{27}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}Compensador de atraso discretizado mediante Tustin.}{27}{}\protected@file@percent }
+\citation{google2026gemini}
+\citation{codexProyecto}
+\bibstyle{ieeetr}
+\bibdata{referencias}
+\bibcite{proyecto}{1}
+\bibcite{rubrica}{2}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}Temporizador e interrupción de muestreo.}{28}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Reproducción del análisis y operación}{28}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Reproducción de Bode y LGR.}{28}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Herramientas de apoyo.}{28}{}\protected@file@percent }
+\bibcite{sears2018}{3}
+\bibcite{skoge}{4}
+\bibcite{ctms}{5}
+\bibcite{tustinMW}{6}
+\bibcite{webSerial}{7}
+\bibcite{metricasMW}{8}
+\bibcite{google2026gemini}{9}
+\bibcite{codexProyecto}{10}
+\gdef \@abspage@last{30}

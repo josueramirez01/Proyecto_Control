@@ -1,0 +1,53 @@
+\begin{thebibliography}{10}
+
+\bibitem{proyecto}
+X.~Católico~Cuervo, J.~Ramirez~Gamboa, and D.~Salcedo~Aristizabal, ``Avance
+  proyecto sistemas automáticos de control,'' 2026.
+\newblock Informe de avance, Universidad Santiago de Cali.
+
+\bibitem{rubrica}
+{Universidad Santiago de Cali, Facultad de Ingeniería}, ``Proyecto de control.
+  entregas y rúbricas,'' 2026.
+
+\bibitem{sears2018}
+H.~D. Young and R.~A. Freedman, {\em F{\'\i}sica Universitaria con F{\'\i}sica
+  Moderna}, vol.~1.
+\newblock M{\'e}xico: Pearson Educaci{\'o}n, 14~ed., 2018.
+
+\bibitem{skoge}
+S.~Skogestad, ``Simple analytic rules for model reduction and pid controller
+  tuning,'' {\em Journal of Process Control}, vol.~13, pp.~291--309, 2003.
+
+\bibitem{ctms}
+{Control Tutorials for MATLAB and Simulink}, ``Designing lead and lag
+  compensators.'' University of Michigan,
+  \url{https://ctms.engin.umich.edu/CTMS/index.php?aux=Extras_Leadlag}.
+
+\bibitem{tustinMW}
+{The MathWorks, Inc.}, {\em Continuous-Discrete Conversion Methods}.
+\newblock Control System Toolbox.
+\newblock R2026b,
+  \url{https://www.mathworks.com/help/control/ug/continuous-discrete-conversion-methods.html}.
+
+\bibitem{webSerial}
+{MDN Web Docs}, ``Web serial api.''
+  \url{https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API}.
+\newblock Consultado el 14 de noviembre de 2026.
+
+\bibitem{metricasMW}
+{The MathWorks, Inc.}, {\em Stepinfo: Rise Time, Settling Time, and Other
+  Step-Response Characteristics}.
+\newblock Control System Toolbox.
+\newblock R2026b,
+  \url{https://www.mathworks.com/help/control/ref/dynamicsystem.stepinfo.html}.
+
+\bibitem{google2026gemini}
+{Google}, ``Gemini (large language model),'' 2026.
+\newblock Asistente de inteligencia artificial utilizado para la revisión y
+  redacción de código LaTeX.
+
+\bibitem{codexProyecto}
+{OpenAI}, ``Codex,'' 2026.
+\newblock Herramienta de asistencia utilizada durante el proyecto.
+
+\end{thebibliography}

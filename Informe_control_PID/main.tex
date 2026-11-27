@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-tabla]{babel}
 \usepackage{amsmath,booktabs,graphicx,geometry,url,longtable,listings,xcolor}
+\usepackage{placeins}
 \geometry{margin=2.4cm}
 \setcounter{tocdepth}{2}
 \renewcommand{\lstlistingname}{Listado}
@@ -40,6 +41,7 @@ La planta utiliza un marco de madera, una puerta liviana de icopor y un encoder 
 \caption{Estructura, carro y electrónica del prototipo, de izquierda a derecha. Fotografías del informe de avance.}\label{fig:montaje}
 \end{figure}
 
+\FloatBarrier
 \input{construccion_final}
 
 \subsection{Respuesta libre}
@@ -61,14 +63,17 @@ El avance consignó $64.69^\circ$ y $K_u=4.162\,10^{-6}$ N\,m/cuenta para la car
 
 \subsection{Controlador 1. PID con derivada filtrada}
 \input{diseno}
+\input{diagramas_pid}
 
 \subsection{Protocolo de validación}
 Se evaluó primero un arranque por captura a $30^\circ$. Para la comparación posterior se probaron dos ajustes del mismo PID. El ajuste A usa las ganancias derivadas. El ajuste B conserva $K_p$ y $K_d$ y reduce linealmente $K_i$ a la mitad entre 30 y 35 grados. Cada pasada recorrió $30,35,40,50,35,30^\circ$ durante 40 s por referencia, en orden de ajustes A--B--B--A. Se registraron el tiempo del emisor, referencia, medición y mando. En cada tramo se calcularon el error medio firmado, el RMSE, el intervalo máximo--mínimo y la fracción de muestras dentro de $\pm3^\circ$. Se utilizó la ventana de los últimos 20 s para comparar regulación sostenida. En los arranques anteriores se conservó la ventana final del 30\,\% definida para aquella campaña. La primera entrada en banda mide rapidez de llegada; el establecimiento exige permanecer dentro de ella hasta el fin del registro.
 
 \subsection{Controlador 2. Compensador de adelanto de fase}
 \input{adelanto}
+\input{diagramas_adelanto}
 \subsection{Controlador 3. Compensador de atraso por lugar geométrico de las raíces}
 \input{atraso}
+\input{diagramas_atraso}
 
 \input{interfaz_final}
 
@@ -114,6 +119,8 @@ La carpeta \texttt{evidencia} contiene los TXT y CSV de las pruebas, los scripts
 
 \input{anexo_comparacion}
 \input{anexos_codigo}
+
+\paragraph{Reproducción de Bode y LGR.} El archivo \path|evidencia/diagramas_bode_lgr_informe.m| conserva el código utilizado para las seis figuras de análisis continuo. La versión ejecutable se encuentra en \path|CONTROL_experimental/Codigos/MATLAB|; al ejecutar \path|diagramas_bode_lgr_informe|, MATLAB utiliza \texttt{bode} y \texttt{rlocus}, exporta las figuras a \path|Informe_control_PID/diagramas_control| y guarda un registro de ganancias, márgenes y polos calculados. Las curvas corresponden a los modelos identificados, no a nuevas mediciones del prototipo.
 
 \paragraph{Herramientas de apoyo.} Para la preparación de los documentos se utilizaron herramientas de inteligencia artificial. En el avance se empleó Gemini para la revisión y redacción de código LaTeX \cite{google2026gemini}. En esta etapa se utilizó Codex para apoyar la programación, la adquisición y el análisis de los registros, y la redacción del informe \cite{codexProyecto}.
 \bibliographystyle{ieeetr}

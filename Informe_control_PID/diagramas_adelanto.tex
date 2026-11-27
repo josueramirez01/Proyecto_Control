@@ -1,0 +1,12 @@
+\clearpage
+\subsubsection{Diagramas del compensador de adelanto}
+La figura~\ref{fig:bode_adelanto} muestra el lazo $C_{\rm adelanto}G_i$ para los dos modelos identificados. Con el nominal, el cruce es $1$ rad/s y el margen de fase $137.03^\circ$; con el alternativo, el cruce es $3.2103$ rad/s y el margen $84.80^\circ$. El retardo del modelo alternativo se conserva exactamente en Bode. El LGR de la figura~\ref{fig:lgr_adelanto} complementa la comprobación; el diseño se realizó por respuesta en frecuencia.
+\begin{figure}[!ht]\centering
+\includegraphics[width=.70\linewidth]{diagramas_control/bode_adelanto.pdf}
+\caption{Bode del lazo con adelanto sobre el modelo nominal y el modelo alternativo. El cruce de 0 dB determina la frecuencia donde se evalúa el margen de fase.}\label{fig:bode_adelanto}
+\end{figure}
+\begin{figure}[!ht]\centering
+\includegraphics[width=.70\linewidth]{diagramas_control/lgr_adelanto.pdf}
+\caption{LGR del adelanto con la planta nominal al variar $q$ en $1+qC_{\rm adelanto}G=0$. Las estrellas rojas corresponden a $q=1$, es decir, al controlador conservado. No se cambia la ganancia del firmware.}\label{fig:lgr_adelanto}
+\end{figure}
+\clearpage

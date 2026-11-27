@@ -1,0 +1,12 @@
+\clearpage
+\subsubsection{Diagramas de comprobación del PID}
+Las figuras~\ref{fig:bode_pid} y~\ref{fig:lgr_pid} se obtuvieron en MATLAB con \texttt{bode} y \texttt{rlocus}. Representan el lazo continuo incremental una vez habilitada completamente la realimentación, sin saturación. El PID se calculó mediante síntesis directa; estos diagramas verifican el modelo y no sustituyen ese procedimiento. La derivada sobre la medición conserva el denominador del lazo para referencia fija, aunque cambia la respuesta a la consigna.
+\begin{figure}[!ht]\centering
+\includegraphics[width=.70\linewidth]{diagramas_control/bode_pid.pdf}
+\caption{Bode del lazo $C_{\rm PID}G$: comparación del retardo exacto con Padé de primer orden. La aproximación conserva el módulo del retardo, pero su fase se separa a frecuencias altas.}\label{fig:bode_pid}
+\end{figure}
+\begin{figure}[!ht]\centering
+\includegraphics[width=.70\linewidth]{diagramas_control/lgr_pid.pdf}
+\caption{LGR racional del PID al variar el multiplicador auxiliar $q$ del lazo simplificado con Padé. Las estrellas rojas indican $q=1$, con polos $-1.2500$ y $-3.5797$. Los modos estables cancelados no aparecen en este lugar reducido.}\label{fig:lgr_pid}
+\end{figure}
+\clearpage
