@@ -1,24 +1,38 @@
-El objetivo de diseño es reducir el error ante una perturbación constante alrededor del equilibrio y mantener una ganancia moderada ante fluctuaciones rápidas. Se usa el modelo incremental con realimentación unitaria. Al dividir el numerador y el denominador por $1.96$ se obtiene
-\[
+El objetivo de diseño es reducir el error ante una perturbación constante alrededor del equilibrio y mantener una ganancia moderada ante fluctuaciones rápidas. Se usa el modelo incremental con realimentación unitaria. La ganancia $k=0.65149$ grados por cuenta procede de la pendiente experimental entre 185 y 195 PWM, y la constante $\tau=1.96$ s del ajuste de las transiciones con ventilador en marcha descrito en el diseño del adelanto. Los parámetros normalizados son $a=1/\tau$ y $b=k/\tau$; este $b$ no es el coeficiente de fricción viscosa del modelo mecánico. En particular, el numerador 0.65149 no es una nueva elección de diseño. Al dividir el numerador y el denominador por $1.96$ se obtiene
+\begin{equation}
  G(s)=\frac{b}{s+a},\quad a=\frac{1}{1.96}=0.510204,\quad
  b=\frac{0.65149}{1.96}=0.332393 .
-\]
-Se adopta $C(s)=K(s+z)/(s+p)$, con $0<p<z$. Su ganancia a frecuencia cero es $Kz/p$ y a alta frecuencia tiende a $K$. Como criterios iniciales se seleccionan los polos deseados $s_d=-0.80\pm j0.35$ en $\mathrm{s}^{-1}$ y el polo de la red $-p=-0.10\ \mathrm{s}^{-1}$. La parte real corresponde a una constante de decaimiento de $1/0.80=1.25$ s. El amortiguamiento asociado es $0.80/\sqrt{0.80^2+0.35^2}=0.916$. El polo del compensador se coloca cerca del origen para elevar la ganancia estática. Estos valores son decisiones de diseño.
+\end{equation}
+Se adopta $C(s)=K(s+z)/(s+p)$, con $0<p<z$. Su ganancia a frecuencia cero es $Kz/p$ y a alta frecuencia tiende a $K$. Como criterios iniciales se seleccionan los polos deseados $s_d=-0.80\pm j0.35$ en $\mathrm{s}^{-1}$ y el polo de la red $-p=-0.10\ \mathrm{s}^{-1}$. La parte real corresponde a una constante de decaimiento de $1/0.80=1.25$ s. El amortiguamiento asociado es 
+\begin{equation}
+0.80/\sqrt{0.80^2+0.35^2}=0.916.
+\end{equation}
+ El polo del compensador se coloca cerca del origen para elevar la ganancia estática. Estos valores son decisiones de diseño.
 
-\paragraph{Condición de ángulo.} Para situar los polos se empleó el lugar geométrico de las raíces \cite{ctms}. En el polo objetivo superior, los vectores desde los polos de lazo abierto son $s_d+a=-0.289796+j0.35$ y $s_d+p=-0.70+j0.35$. Sus argumentos, calculados en el segundo cuadrante, son $129.624^\circ$ y $153.435^\circ$. Para obtener un ángulo neto de $-180^\circ$, el vector desde el cero debe formar
-\[
+\subsubsection{Condición de ángulo} Para situar los polos se empleó el lugar geométrico de las raíces \cite{ctms}. En el polo objetivo superior, los vectores desde los polos de lazo abierto son $s_d+a=-0.289796+j0.35$ y $s_d+p=-0.70+j0.35$. Sus argumentos, calculados en el segundo cuadrante, son $129.624^\circ$ y $153.435^\circ$. Para obtener un ángulo neto de $-180^\circ$, el vector desde el cero debe formar
+\begin{equation}
  \theta_z=129.624^\circ+153.435^\circ-180^\circ=103.059^\circ .
-\]
-Como $s_d+z=(z-0.80)+j0.35$, la proyección horizontal vale $z-0.80=0.35/\tan\theta_z$. Por tanto $z=0.718814$. Se cumple $z>p$.
+\end{equation}
+El vector desde el cero hasta el polo deseado y su proyección horizontal satisfacen
+\begin{align}
+s_d+z&=(z-0.80)+j0.35,\\
+z-0.80&=\frac{0.35}{\tan\theta_z},\\
+z&=0.80+\frac{0.35}{\tan103.059^\circ}=0.718814.
+\end{align}
+Se cumple $z>p$.
 
-\paragraph{Condición de magnitud.} La igualdad $|C(s_d)G(s_d)|=1$ determina la ganancia
-\[
+\subsubsection{Condición de magnitud} La igualdad $|C(s_d)G(s_d)|=1$ determina la ganancia
+\begin{equation}
  K=\frac{|s_d+a|\,|s_d+p|}{b|s_d+z|}
  =\frac{\sqrt{0.289796^2+0.35^2}\sqrt{0.70^2+0.35^2}}
  {0.332393\sqrt{(0.718814-0.80)^2+0.35^2}}
  =2.977789 .
-\]
-El controlador continuo resulta $C(s)=2.977789(s+0.718814)/(s+0.10)$. La ecuación característica es
+\end{equation}
+El controlador continuo resulta 
+\begin{equation}
+C(s)=2.977789(s+0.718814)/(s+0.10).
+\end{equation}
+ La ecuación característica es
 \begin{align}
  0&=(s+a)(s+p)+bK(s+z)\\
   &=s^2+(a+p+bK)s+ap+bKz\\
@@ -26,18 +40,31 @@ El controlador continuo resulta $C(s)=2.977789(s+0.718814)/(s+0.10)$. La ecuaci�
 \end{align}
 Sus dos raíces coinciden con el par objetivo.
 
-\paragraph{Predicciones de los modelos.} Para una perturbación constante sumada a la salida, la fracción que permanece en régimen estacionario es $S(0)=1/[1+G(0)C(0)]$. Con el atraso, $C(0)=2.977789(0.718814)/0.10=21.4048$ y $S(0)=1/[1+0.65149(21.4048)]=0.0669$. Con el adelanto, $S(0)=1/[1+0.65149(2.364904)]=0.3936$. Esta comparación supone operación local sin saturación. Para comprobar el margen también en el segundo modelo, se escribe $G_i(s)=k_i e^{-L_i s}/(1+\tau_i s)$. Se obtiene el cruce positivo resolviendo
-\[
+\subsubsection{Predicciones de los modelos} Para una perturbación constante sumada a la salida, la fracción que permanece en régimen estacionario se calcula con la función de sensibilidad:
+\begin{equation}S(0)=\frac{1}{1+G(0)C(0)}.\end{equation}
+Las predicciones para las dos redes son
+\begin{align}
+C_{\rm atraso}(0)&=\frac{2.977789(0.718814)}{0.10}=21.4048,\\
+S_{\rm atraso}(0)&=\frac{1}{1+0.65149(21.4048)}=0.0669,\\
+S_{\rm adelanto}(0)&=\frac{1}{1+0.65149(2.364904)}=0.3936.
+\end{align} Esta comparación supone operación local sin saturación. Para comprobar el margen también en el segundo modelo, se escribe $G_i(s)=k_i e^{-L_i s}/(1+\tau_i s)$. Se obtiene el cruce positivo resolviendo
+\begin{equation}
  (Kk_i)^2(\omega^2+z^2)=(\omega^2+p^2)(1+\tau_i^2\omega^2).
-\]
-El margen es $180^\circ+\arctan(\omega/z)-\arctan(\omega/p)-\arctan(\tau_i\omega)-L_i\omega\,180^\circ/\pi$, con las arcotangentes en grados. Para el modelo nominal se obtiene $1.0715$ rad/s y $86.94^\circ$. Para el segundo modelo, con $k_2=0.65098$, $\tau_2=0.86$ s y $L_2=0.20$ s, se obtiene $2.0791$ rad/s y $79.07^\circ$. La comparación experimental presenta la respuesta física ante cambios de referencia. La respuesta ante un desplazamiento de distancia conocida requiere un ensayo específico.
+\end{equation}
+El margen se evalúa en la frecuencia de cruce con las arcotangentes en grados:
+\begin{equation}\begin{split}
+\mathrm{MF}_i={}&180^\circ+\arctan(\omega/z)-\arctan(\omega/p)\\
+&-\arctan(\tau_i\omega)-L_i\omega\frac{180^\circ}{\pi}.
+\end{split}\end{equation} Para el modelo nominal se obtiene $1.0715$ rad/s y $86.94^\circ$. Para el segundo modelo, con $k_2=0.65098$, $\tau_2=0.86$ s y $L_2=0.20$ s, se obtiene $2.0791$ rad/s y $79.07^\circ$. La comparación experimental presenta la respuesta física ante cambios de referencia. La respuesta ante un desplazamiento de distancia conocida requiere un ensayo específico.
 
-\paragraph{Ecuación para implementación digital.} Con $h=0.010$ s y la sustitución bilineal $s=(2/h)(1-q)/(1+q)$, donde $q$ representa un retardo de una muestra, se obtiene
-\[
+\subsubsection{Ecuación para implementación digital} Con $h=0.010$ s se aplica la sustitución bilineal
+\begin{equation}s=\frac{2}{h}\frac{1-q}{1+q},\qquad q=z^{-1}.\end{equation}
+Aquí $q$ representa un retardo de una muestra, no el multiplicador auxiliar utilizado en los diagramas LGR de comprobación. Se obtiene
+\begin{equation}
  \frac{V}{E}=K\frac{(200+z)+(z-200)q}{(200+p)+(p-200)q}.
-\]
+\end{equation}
 Al multiplicar en cruz y dividir por $200+p$ se obtiene el mando incremental en cuentas PWM
-\[
+\begin{equation}
  v_k=0.99900050v_{k-1}+2.98699827e_k-2.96560418e_{k-1}.
-\]
+\end{equation}
 El mando total incorpora el PWM de equilibrio y los límites del actuador. Los coeficientes corresponden a una actualización periódica cada 10 ms.

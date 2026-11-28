@@ -1,14 +1,49 @@
 \subsection{Línea de base y predicción nominal}
-Para el escalón nominal desde reposo se calcula $M_p=100\max(0,y_{\max}-30)/30$. La tolerancia es $0.02(30)=0.6^\circ$. Se busca la última muestra fuera de $[29.4,30.6]^\circ$; el tiempo de la siguiente muestra es $t_s$ si se mantiene en banda hasta el fin del registro y se observa al menos 1 s adicional. En la cola final se calculan $\bar e=\sum(30-y_i)/m$, $\mathrm{RMSE}=\sqrt{\sum(30-y_i)^2/m}$ y $A_{\rm pp}=\max y_i-\min y_i$.
+La figura~\ref{fig:comparacion} compara el registro anterior con la predicción del PID revisado. Una simulación preliminar que iniciaba la transición a 0.56 s produjo 8.45\% de sobreimpulso y 3.03 s de establecimiento.
+
+
+\par
+
+\par
+
+
+Para el escalón nominal desde reposo se calcula $M_p=100\max(0,y_{\max}-30)/30$. La tolerancia es $0.02(30)=0.6^\circ$. Se busca la última muestra fuera de $[29.4,30.6]^\circ$; el tiempo de la siguiente muestra es $t_s$ si se mantiene en banda hasta el fin del registro y se observa al menos 1 s adicional. En la cola final se calculan $\bar e=\sum(30-y_i)/m$, 
+\begin{equation}
+\mathrm{RMSE}=\sqrt{\sum(30-y_i)^2/m}
+\end{equation}
+ y $A_{\rm pp}=\max y_i-\min y_i$.
+
+
+\par
 \begin{table}[ht]\centering\caption{Escalón a 30 grados y métricas de la rúbrica.}\label{tab:resultados}
 \begin{tabular}{lrr}\toprule Magnitud & PID anterior medido & PID revisado simulado\\\midrule
 Pico angular ($^\circ$)&47.66&30.21\\Sobreimpulso (\%)&58.87&0.70\\
 Establecimiento al 2\% (s)&sin establecer&1.51\\
 Error medio final ($^\circ$)&$-0.117$&0.000\\PWM máximo&255&176\\\bottomrule\end{tabular}\end{table}
-En el ensayo anterior $100(47.66-30)/30=58.87\%$, $\bar e=30-30.1167=-0.1167^\circ$, RMSE $=1.841^\circ$ y $A_{\rm pp}=35.02-26.48=8.54^\circ$. El sesgo pequeño coexistió con excursiones grandes. La tabla~\ref{tab:resultados} muestra una predicción favorable para el nuevo PID. La simulación usa la misma curva de equilibrio para la planta y la prealimentación; por construcción facilita acertar el mando estacionario. Omite turbulencia, diferencias entre ensayos, variación de tensión y pérdidas de paquetes. La precisión simulada no constituye evidencia de precisión física.
+\par
+
+
+En el ensayo anterior $100(47.66-30)/30=58.87\%$, 
+\begin{equation}
+\bar e=30-30.1167=-0.1167^\circ,
+\end{equation}
+ RMSE $=1.841^\circ$ y 
+\begin{equation}
+A_{\rm pp}=35.02-26.48=8.54^\circ.
+\end{equation}
+ El sesgo pequeño coexistió con excursiones grandes. La tabla~\ref{tab:resultados} muestra una predicción favorable para el nuevo PID. La simulación usa la misma curva de equilibrio para la planta y la prealimentación; por construcción facilita acertar el mando estacionario. Omite turbulencia, diferencias entre ensayos, variación de tensión y pérdidas de paquetes. La precisión simulada no constituye evidencia de precisión física.
+
+
+\par
+\begin{figure}[H]\centering\includegraphics[width=.90\linewidth]{Comparacion_PID_30.png}
+\caption{Medición del PID anterior y predicción nominal del nuevo.}\label{fig:comparacion}\end{figure}
+\par
 
 \subsection{Validación física a 30 grados y 30 cm}
 Se analizaron los tres archivos de la carpeta de pruebas. Cada captura contiene una referencia constante, el ángulo medido y el PWM ordenado. Las duraciones nominales son 37.7, 35.8 y 37.7 s. La tabla~\ref{tab:banco} usa el pico del registro completo y la misma ventana final del 30\% empleada para el PID anterior. El error medio se define como referencia menos medición.
+
+
+\par
 \begin{table}[ht]\centering\caption{Resultados experimentales del PID revisado.}\label{tab:banco}
 \begin{tabular}{lrrr}\toprule Magnitud & Ensayo 1 & Ensayo 2 & Ensayo 3\\\midrule
 Pico global ($^\circ$)&34.74&33.55&33.86\\
@@ -20,7 +55,24 @@ RMSE final ($^\circ$)&1.407&1.029&1.486\\
 Pico a pico final ($^\circ$)&6.02&5.21&7.40\\
 Muestras finales en banda (\%)&30.7&45.4&29.8\\
 PWM máximo&198&188&190\\\bottomrule\end{tabular}\end{table}
-Por ejemplo, para el ensayo 2, $M_p=100(33.55-30)/30=11.83\%$ y $A_{\rm pp}=32.41-27.20=5.21^\circ$. De las últimas 108 muestras, 49 están en banda, lo que da $100(49/108)=45.37\%$. La última muestra mide $32.41^\circ$, fuera de banda.
-\begin{figure}[ht]\centering\includegraphics[width=.95\linewidth]{PID_30_medido.png}
+\par
+
+
+Por ejemplo, para el ensayo 2, $M_p=100(33.55-30)/30=11.83\%$ y 
+\begin{equation}
+A_{\rm pp}=32.41-27.20=5.21^\circ.
+\end{equation}
+ De las últimas 108 muestras, 49 están en banda, lo que da $100(49/108)=45.37\%$. La última muestra mide $32.41^\circ$, fuera de banda.
+
+
+\par
+\begin{figure}[ht]\centering\begin{overpic}[width=.95\linewidth]{PID_30_medido.png}\put(-3,73.56){\colorbox{white}{\small\bfseries a)}}\put(-3,47.74){\colorbox{white}{\small\bfseries b)}}\put(-3,21.91){\colorbox{white}{\small\bfseries c)}}\end{overpic}
+\par\small a) Ensayo 1; b) Ensayo 2; c) Ensayo 3.
+
 \caption{Ángulo y mando de los tres ensayos físicos. Las líneas discontinuas delimitan la tolerancia de establecimiento.}\label{fig:banco}\end{figure}
-Los tres máximos de la figura~\ref{fig:banco} aparecen después de 19 s. La media final se aproxima a la consigna, y las salidas tardías impiden asignar un tiempo de establecimiento en la banda inicial. Frente al registro anterior, baja el RMSE final en los tres ensayos y desaparece la saturación superior. En el ensayo 1 el ángulo inicial fue $-2.88^\circ$ y el PWM medio final fue 189.83 cuentas, frente a 180.81 y 181.96 en los otros dos ensayos, que comenzaron en cero. Conviene verificar la tara antes de atribuir esa diferencia al controlador. Las series de lazo cerrado por sí solas no separan los efectos del flujo, la medición y la dinámica del actuador. Las pruebas incrementales con ventilación continua se presentan a continuación. Las metas iniciales son orientativas. Como análisis de sensibilidad, en el último 30\% de las muestras, las fracciones dentro de $\pm2^\circ$ fueron 81.6\%, 96.3\% y 80.7\%. Dentro de $\pm3^\circ$ fueron 98.2\%, 100\% y 95.6\%. Estas bandas ilustran el efecto de la tolerancia sobre la evaluación; la tolerancia funcional se debe definir según el uso de la puerta.
+\par
+
+
+Los tres máximos de la figura~\ref{fig:banco} aparecen después de 19 s. La media final se aproxima a la consigna, y las salidas tardías impiden asignar un tiempo de establecimiento en la banda inicial.
+
+Frente al registro anterior, baja el RMSE final en los tres ensayos y desaparece la saturación superior. En el ensayo 1 el ángulo inicial fue $-2.88^\circ$ y el PWM medio final fue 189.83 cuentas, frente a 180.81 y 181.96 en los otros dos ensayos, que comenzaron en cero. Conviene verificar la tara antes de atribuir esa diferencia al controlador. Las series de lazo cerrado por sí solas no separan los efectos del flujo, la medición y la dinámica del actuador. Las pruebas incrementales con ventilación continua se presentan a continuación. Las metas iniciales son orientativas. Como análisis de sensibilidad, en el último 30\% de las muestras, las fracciones dentro de $\pm2^\circ$ fueron 81.6\%, 96.3\% y 80.7\%. Dentro de $\pm3^\circ$ fueron 98.2\%, 100\% y 95.6\%. Estas bandas ilustran el efecto de la tolerancia sobre la evaluación; la tolerancia funcional se debe definir según el uso de la puerta.

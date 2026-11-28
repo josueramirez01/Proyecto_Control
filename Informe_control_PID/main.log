@@ -139,6 +139,28 @@ File: xetex.def 2021/03/18 v5.0k Graphics/color driver for xetex
 ))
 \Gin@req@height=\dimen162
 \Gin@req@width=\dimen163
+) (overpic.sty
+Package: overpic 2020/02/22 1.3 picture overlays (RN)
+ (epic.sty
+Enhancements to Picture Environment. Version 1.2 - Released June 1, 1986
+\@@multicnt=\count274
+\d@lta=\count275
+\@delta=\dimen164
+\@@delta=\dimen165
+\@gridcnt=\count276
+\@joinkind=\count277
+\@dotgap=\dimen166
+\@ddotgap=\dimen167
+\@x@diff=\count278
+\@y@diff=\count279
+\x@diff=\dimen168
+\y@diff=\dimen169
+\@dotbox=\box52
+\num@segments=\count280
+\num@segmentsi=\count281
+\@datafile=\read3
+)
+\OVP@box=\box53
 ) (geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
  (ifvtex.sty
@@ -146,17 +168,17 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
  (iftex.sty
 Package: iftex 2022/02/03 v1.0f TeX engine tests
 ))
-\Gm@cnth=\count274
-\Gm@cntv=\count275
-\c@Gm@tempcnt=\count276
-\Gm@bindingoffset=\dimen164
-\Gm@wd@mp=\dimen165
-\Gm@odd@mp=\dimen166
-\Gm@even@mp=\dimen167
-\Gm@layoutwidth=\dimen168
-\Gm@layoutheight=\dimen169
-\Gm@layouthoffset=\dimen170
-\Gm@layoutvoffset=\dimen171
+\Gm@cnth=\count282
+\Gm@cntv=\count283
+\c@Gm@tempcnt=\count284
+\Gm@bindingoffset=\dimen170
+\Gm@wd@mp=\dimen171
+\Gm@odd@mp=\dimen172
+\Gm@even@mp=\dimen173
+\Gm@layoutwidth=\dimen174
+\Gm@layoutheight=\dimen175
+\Gm@layouthoffset=\dimen176
+\Gm@layoutvoffset=\dimen177
 \Gm@dimlist=\toks25
 ) (url.sty
 \Urlmuskip=\muskip17
@@ -167,37 +189,37 @@ Package: longtable 2021-09-01 v4.17 Multi-page Table package (DPC)
 \LTright=\skip53
 \LTpre=\skip54
 \LTpost=\skip55
-\LTchunksize=\count277
-\LTcapwidth=\dimen172
-\LT@head=\box52
-\LT@firsthead=\box53
-\LT@foot=\box54
-\LT@lastfoot=\box55
-\LT@gbox=\box56
-\LT@cols=\count278
-\LT@rows=\count279
-\c@LT@tables=\count280
-\c@LT@chunks=\count281
+\LTchunksize=\count285
+\LTcapwidth=\dimen178
+\LT@head=\box54
+\LT@firsthead=\box55
+\LT@foot=\box56
+\LT@lastfoot=\box57
+\LT@gbox=\box58
+\LT@cols=\count286
+\LT@rows=\count287
+\c@LT@tables=\count288
+\c@LT@chunks=\count289
 \LT@p@ftn=\toks26
 )
 (listings.sty
-\lst@mode=\count282
-\lst@gtempboxa=\box57
+\lst@mode=\count290
+\lst@gtempboxa=\box59
 \lst@token=\toks27
-\lst@length=\count283
-\lst@currlwidth=\dimen173
-\lst@column=\count284
-\lst@pos=\count285
-\lst@lostspace=\dimen174
-\lst@width=\dimen175
-\lst@newlines=\count286
-\lst@lineno=\count287
-\lst@maxwidth=\dimen176
+\lst@length=\count291
+\lst@currlwidth=\dimen179
+\lst@column=\count292
+\lst@pos=\count293
+\lst@lostspace=\dimen180
+\lst@width=\dimen181
+\lst@newlines=\count294
+\lst@lineno=\count295
+\lst@maxwidth=\dimen182
  (lstmisc.sty
 File: lstmisc.sty 2020/03/24 1.8d (Carsten Heinz)
-\c@lstnumber=\count288
-\lst@skipnumbers=\count289
-\lst@framebox=\box58
+\c@lstnumber=\count296
+\lst@skipnumbers=\count297
+\lst@framebox=\box60
 ) (listings.cfg
 File: listings.cfg 2020/03/24 1.8d listings configuration
 ))
@@ -219,45 +241,55 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1375.
 )
 (placeins.sty
 Package: placeins 2005/04/18  v 2.2
+) (needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+) (float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count298
+\float@exts=\toks28
+\float@box=\box61
+\@float@everytoks=\toks29
+\@floatcapt=\box62
 ) (l3backend-xetex.def
 File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
-\c__kernel_sys_dvipdfmx_version_int=\count290
-\l__color_backend_stack_int=\count291
-\g__color_backend_stack_int=\count292
-\g__graphics_track_int=\count293
-\l__pdf_internal_box=\box59
-\g__pdf_backend_object_int=\count294
-\g__pdf_backend_annotation_int=\count295
-\g__pdf_backend_link_int=\count296
+\c__kernel_sys_dvipdfmx_version_int=\count299
+\l__color_backend_stack_int=\count300
+\g__color_backend_stack_int=\count301
+\g__graphics_track_int=\count302
+\l__pdf_internal_box=\box63
+\g__pdf_backend_object_int=\count303
+\g__pdf_backend_annotation_int=\count304
+\g__pdf_backend_link_int=\count305
 ) (main.aux
 LaTeX Info: Redefining \. on input line 8.
 LaTeX Info: Redefining \% on input line 8.
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
-1.
- (ts1cmr.fd
+2.
+
+(ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Info: Redefining \. on input line 11.
-LaTeX Info: Redefining \% on input line 11.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Info: Redefining \. on input line 12.
+LaTeX Info: Redefining \% on input line 12.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -293,87 +325,76 @@ LaTeX Info: Redefining \% on input line 11.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@lstlisting=\count297
+\c@lstlisting=\count306
 (portada [1
 
 ]) (main.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-)
+ [1])
 \tf@toc=\write3
 \openout3 = `main.toc'.
 
- [1]
+ [2]
 File: M.jpeg Graphic file (type bmp)
 <M.jpeg>
 File: Carro.jpeg Graphic file (type bmp)
 <Carro.jpeg>
 File: PCB.jpeg Graphic file (type bmp)
 <PCB.jpeg>
- [2
+ [3
 
-] (construccion_final) [3]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-8.
+] (construccion_final) [4]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+5.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 File: caida.png Graphic file (type bmp)
 <caida.png>
- (diseno
-[4] [5] [6]
-File: Comparacion_PID_30.png Graphic file (type bmp)
-<Comparacion_PID_30.png>
-) (diagramas_pid [7] [8]
+
+(diseno [5] [6] [7] [8] [9]) (adelanto [10] [11] [12]) (atraso [13] [14])
+(interfaz_final [15]) (diagramas_pid [16]
 File: diagramas_control/bode_pid.pdf Graphic file (type pdf)
 <use diagramas_control/bode_pid.pdf>
 File: diagramas_control/lgr_pid.pdf Graphic file (type pdf)
 <use diagramas_control/lgr_pid.pdf>
- [9
-
-]) (adelanto [10
-
-] [11])
-(diagramas_adelanto [12]
+ [17]) (diagramas_adelanto
 File: diagramas_control/bode_adelanto.pdf Graphic file (type pdf)
 <use diagramas_control/bode_adelanto.pdf>
 File: diagramas_control/lgr_adelanto.pdf Graphic file (type pdf)
 <use diagramas_control/lgr_adelanto.pdf>
- [13
-
-]) (atraso [14
-
-]) (diagramas_atraso [15]
+ [18])
+(diagramas_atraso
 File: diagramas_control/lgr_atraso.pdf Graphic file (type pdf)
 <use diagramas_control/lgr_atraso.pdf>
 File: diagramas_control/bode_atraso.pdf Graphic file (type pdf)
 <use diagramas_control/bode_atraso.pdf>
- [16
-
-])
-(interfaz_final) (validacion30 [17
-
-]
+ [19]) (validacion30
+File: Comparacion_PID_30.png Graphic file (type bmp)
+<Comparacion_PID_30.png>
+ [20]
 File: PID_30_medido.png Graphic file (type bmp)
 <PID_30_medido.png>
-) [18]
+) [21]
 File: banco.png Graphic file (type bmp)
 <banco.png>
- (tabla_ab) [19] (comparacion_tres
-[20]
+ [22] (tabla_ab)
+(comparacion_tres [23]
 File: comparacion_tres.png Graphic file (type bmp)
 <comparacion_tres.png>
- [21]) (resultados_interfaz [22]
+ [24] [25]) (resultados_interfaz
 File: interfaz_registro_atraso.png Graphic file (type bmp)
 <interfaz_registro_atraso.png>
 File: comparacion_5cm.png Graphic file (type bmp)
 <comparacion_5cm.png>
-) [23] [24] [25] (anexo_comparacion)
-(anexos_codigo [26] (lstlang1.sty
+ [26] [27]) [28]
+(anexo_comparacion) (anexos_codigo [29] (lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 ) (lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
-) (lstmisc.sty
+)
+(lstmisc.sty
 File: lstmisc.sty 2020/03/24 1.8d (Carsten Heinz)
 )
 (evidencia/Version_final/Proyecto_Control_emisor/src/controladores/01_PID/PID.h
@@ -383,9 +404,9 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
 (evidencia/Version_final/Proyecto_Control_emisor/src/controladores/02_Adelanto_
 de_fase/Adelanto.h)
 (evidencia/Version_final/Proyecto_Control_emisor/src/controladores/03_Atraso_de
-_fase/Atraso.h) [27]
+_fase/Atraso.h) [30]
 (evidencia/Version_final/Proyecto_Control_emisor/src/Reloj.h)) (main.bbl
-[28]
+[31]
 Underfull \hbox (badness 10000) in paragraph at lines 27--31
 []\T1/lmr/m/n/10.95 The Math-Works, Inc., \T1/lmr/m/it/10.95 Continuous-Discret
 e Con-ver-sion Methods\T1/lmr/m/n/10.95 .  Con-trol
@@ -397,8 +418,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 27--31
 w . mathworks . com / help / control / ug /
  []
 
-) [29] (main.aux
+) [32] (main.aux
 LaTeX Info: Redefining \. on input line 8.
 LaTeX Info: Redefining \% on input line 8.
 ) )
-Output written on main.xdv (30 pages, 128328 bytes).
+Output written on main.xdv (33 pages, 146420 bytes).

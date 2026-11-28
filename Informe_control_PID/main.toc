@@ -1,49 +1,52 @@
 \babel@toc {spanish}{}\relax 
-\contentsline {section}{\numberline {1}Introducción}{2}{}%
-\contentsline {section}{\numberline {2}Marco teórico}{2}{}%
-\contentsline {subsection}{\numberline {2.1}Dinámica rotacional y equilibrio}{2}{}%
-\contentsline {subsection}{\numberline {2.2}Identificación y regulación}{2}{}%
-\contentsline {section}{\numberline {3}Metodología}{2}{}%
-\contentsline {subsection}{\numberline {3.1}Construcción, instrumentación y adquisición}{2}{}%
-\contentsline {subsection}{\numberline {3.2}Geometría y parámetros de la construcción}{3}{}%
-\contentsline {subsection}{\numberline {3.3}Respuesta libre}{4}{}%
-\contentsline {subsection}{\numberline {3.4}Condiciones de caracterización del ventilador}{4}{}%
-\contentsline {subsection}{\numberline {3.5}Controlador 1. PID con derivada filtrada}{4}{}%
-\contentsline {subsubsection}{\numberline {3.5.1}Modelo que relaciona PWM y ángulo}{4}{}%
-\contentsline {subsubsection}{\numberline {3.5.2}Estimación del equilibrio y del retardo efectivo}{5}{}%
-\contentsline {subsubsection}{\numberline {3.5.3}Cálculo del PID filtrado}{6}{}%
-\contentsline {paragraph}{Verificación por lugar geométrico de las raíces.}{7}{}%
-\contentsline {subsubsection}{\numberline {3.5.4}Implementación y ensayo numérico}{7}{}%
-\contentsline {subsubsection}{\numberline {3.5.5}Diagramas de comprobación del PID}{9}{}%
-\contentsline {subsection}{\numberline {3.6}Protocolo de validación}{10}{}%
-\contentsline {subsection}{\numberline {3.7}Controlador 2. Compensador de adelanto de fase}{10}{}%
-\contentsline {paragraph}{Diseño mediante la respuesta en frecuencia (Bode).}{10}{}%
-\contentsline {paragraph}{Sensibilidad a la dinámica identificada.}{11}{}%
-\contentsline {paragraph}{Alcance de la regulación.}{12}{}%
-\contentsline {subsubsection}{\numberline {3.7.1}Diagramas del compensador de adelanto}{13}{}%
-\contentsline {subsection}{\numberline {3.8}Controlador 3. Compensador de atraso por lugar geométrico de las raíces}{14}{}%
-\contentsline {paragraph}{Condición de ángulo.}{14}{}%
-\contentsline {paragraph}{Condición de magnitud.}{14}{}%
-\contentsline {paragraph}{Predicciones de los modelos.}{14}{}%
-\contentsline {paragraph}{Ecuación para implementación digital.}{15}{}%
-\contentsline {subsubsection}{\numberline {3.8.1}Diagramas del compensador de atraso}{16}{}%
-\contentsline {subsection}{\numberline {3.9}Interfaz gráfica e implementación temporal}{17}{}%
-\contentsline {paragraph}{Representación del montaje.}{17}{}%
-\contentsline {paragraph}{Comprobación del programa.}{17}{}%
-\contentsline {section}{\numberline {4}Resultados}{18}{}%
-\contentsline {subsection}{\numberline {4.1}Línea de base y predicción nominal}{18}{}%
-\contentsline {subsection}{\numberline {4.2}Validación física a 30 grados y 30 cm}{18}{}%
-\contentsline {subsection}{\numberline {4.3}Seguimiento de referencias y ensayo a mando fijo}{19}{}%
-\contentsline {subsection}{\numberline {4.4}Comparación de dos ajustes del PID}{19}{}%
-\contentsline {subsection}{\numberline {4.5}Desplazamiento manual del carro}{20}{}%
-\contentsline {subsection}{\numberline {4.6}Comparación experimental del PID, el adelanto y el atraso}{20}{}%
-\contentsline {subsection}{\numberline {4.7}Error sostenido al acercar el ventilador}{22}{}%
-\contentsline {subsection}{\numberline {4.8}Visualización y conservación de los registros}{23}{}%
-\contentsline {section}{\numberline {5}Discusión}{25}{}%
-\contentsline {section}{\numberline {6}Conclusiones}{25}{}%
-\contentsline {section}{\numberline {A}Trazabilidad de los datos}{26}{}%
-\contentsline {subsection}{\numberline {A.1}Registros y código de la comparación}{26}{}%
-\contentsline {section}{\numberline {B}Código de los controladores y organización del anexo digital}{27}{}%
-\contentsline {subsection}{\numberline {B.1}Reproducción del análisis y operación}{28}{}%
-\contentsline {paragraph}{Reproducción de Bode y LGR.}{28}{}%
-\contentsline {paragraph}{Herramientas de apoyo.}{28}{}%
+\contentsline {section}{\numberline {1}Introducción}{3}{}%
+\contentsline {section}{\numberline {2}Marco teórico}{3}{}%
+\contentsline {subsection}{\numberline {2.1}Dinámica rotacional y equilibrio}{3}{}%
+\contentsline {subsection}{\numberline {2.2}Identificación y regulación}{3}{}%
+\contentsline {section}{\numberline {3}Metodología}{3}{}%
+\contentsline {subsection}{\numberline {3.1}Construcción, instrumentación y adquisición}{3}{}%
+\contentsline {subsection}{\numberline {3.2}Geometría y parámetros de la construcción}{4}{}%
+\contentsline {subsection}{\numberline {3.3}Respuesta libre}{5}{}%
+\contentsline {subsection}{\numberline {3.4}Condiciones de caracterización del ventilador}{5}{}%
+\contentsline {subsection}{\numberline {3.5}Controlador PID con derivada filtrada}{5}{}%
+\contentsline {subsubsection}{\numberline {3.5.1}Modelo que relaciona PWM y ángulo}{5}{}%
+\contentsline {subsubsection}{\numberline {3.5.2}Estimación del equilibrio y del retardo efectivo}{6}{}%
+\contentsline {subsubsection}{\numberline {3.5.3}Cálculo del PID filtrado}{8}{}%
+\contentsline {subsubsection}{\numberline {3.5.4}Procedimiento de comprobación por lugar geométrico de las raíces}{9}{}%
+\contentsline {subsubsection}{\numberline {3.5.5}Implementación y ensayo numérico}{9}{}%
+\contentsline {subsubsection}{\numberline {3.5.6}Protocolo de validación del PID}{10}{}%
+\contentsline {subsection}{\numberline {3.6}Compensador de adelanto de fase}{10}{}%
+\contentsline {subsubsection}{\numberline {3.6.1}Diseño mediante la respuesta en frecuencia (Bode)}{11}{}%
+\contentsline {subsubsection}{\numberline {3.6.2}Sensibilidad a la dinámica identificada}{12}{}%
+\contentsline {subsubsection}{\numberline {3.6.3}Implementación digital mediante Tustin}{13}{}%
+\contentsline {subsubsection}{\numberline {3.6.4}Alcance de la regulación}{13}{}%
+\contentsline {subsection}{\numberline {3.7}Compensador de atraso por lugar geométrico de las raíces}{14}{}%
+\contentsline {subsubsection}{\numberline {3.7.1}Condición de ángulo}{14}{}%
+\contentsline {subsubsection}{\numberline {3.7.2}Condición de magnitud}{14}{}%
+\contentsline {subsubsection}{\numberline {3.7.3}Predicciones de los modelos}{15}{}%
+\contentsline {subsubsection}{\numberline {3.7.4}Ecuación para implementación digital}{15}{}%
+\contentsline {subsection}{\numberline {3.8}Interfaz gráfica e implementación temporal}{16}{}%
+\contentsline {subsubsection}{\numberline {3.8.1}Representación del montaje}{16}{}%
+\contentsline {subsubsection}{\numberline {3.8.2}Procedimiento de comprobación del programa}{16}{}%
+\contentsline {section}{\numberline {4}Resultados}{17}{}%
+\contentsline {subsection}{\numberline {4.1}Comprobación de los modelos continuos}{17}{}%
+\contentsline {subsubsection}{\numberline {4.1.1}Diagramas de comprobación del PID}{17}{}%
+\contentsline {subsubsection}{\numberline {4.1.2}Diagramas del compensador de adelanto}{18}{}%
+\contentsline {subsubsection}{\numberline {4.1.3}Diagramas del compensador de atraso}{19}{}%
+\contentsline {subsection}{\numberline {4.2}Línea de base y predicción nominal}{20}{}%
+\contentsline {subsection}{\numberline {4.3}Validación física a 30 grados y 30 cm}{21}{}%
+\contentsline {subsection}{\numberline {4.4}Seguimiento de referencias y ensayo a mando fijo}{22}{}%
+\contentsline {subsection}{\numberline {4.5}Comparación de dos ajustes del PID}{23}{}%
+\contentsline {subsection}{\numberline {4.6}Desplazamiento manual del carro}{23}{}%
+\contentsline {subsection}{\numberline {4.7}Comparación experimental del PID, el adelanto y el atraso}{24}{}%
+\contentsline {subsection}{\numberline {4.8}Error sostenido al acercar el ventilador}{25}{}%
+\contentsline {subsection}{\numberline {4.9}Visualización y conservación de los registros}{26}{}%
+\contentsline {subsubsection}{\numberline {4.9.1}Resultados de las comprobaciones de software}{26}{}%
+\contentsline {section}{\numberline {5}Discusión}{28}{}%
+\contentsline {section}{\numberline {6}Conclusiones}{28}{}%
+\contentsline {section}{\numberline {A}Trazabilidad de los datos}{29}{}%
+\contentsline {subsection}{\numberline {A.1}Registros y código de la comparación}{29}{}%
+\contentsline {section}{\numberline {B}Código de los controladores y organización del anexo digital}{30}{}%
+\contentsline {subsection}{\numberline {B.1}Reproducción del análisis y operación}{31}{}%
+\contentsline {subsection}{\numberline {B.2}Reproducción de Bode y LGR}{31}{}%
+\contentsline {subsection}{\numberline {B.3}Herramientas de apoyo}{31}{}%

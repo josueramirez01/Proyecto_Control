@@ -1,14 +1,20 @@
 \subsection{Registros y código de la comparación}
-La carpeta \path{evidencia/Comparacion_tres} reúne los archivos para reproducir las tablas~\ref{tab:rmse} y~\ref{tab:transitorio}. La tabla~\ref{tab:archivos} identifica las seis adquisiciones realizadas el 13 de noviembre de 2026. En el nombre de cada archivo, \texttt{r} indica la repetición y \texttt{c} el número de controlador. Por ejemplo, el primer registro del adelanto es \path{20261113_190922_r1_c2_completo.csv}.
+La carpeta \path{evidencia/Comparacion_tres} reúne los archivos para reproducir las tablas~\ref{tab:rmse} y~\ref{tab:transitorio}. La tabla~\ref{tab:archivos} identifica las seis adquisiciones realizadas el 13 de noviembre de 2026. Cada archivo contiene 804 muestras. En el nombre de cada archivo, \texttt{r} indica la repetición y \texttt{c} el número de controlador. Por ejemplo, el primer registro del adelanto es \path{20261113_190922_r1_c2_completo.csv}.
 
+
+
+\par
 \begin{table}[ht]\centering
-\caption{Identificadores de los registros completos. Cada archivo contiene 804 muestras.}
+\caption{Identificadores de los registros completos.}
 \label{tab:archivos}\begin{tabular}{lccc}\toprule
 Controlador & Código & Hora R1 & Hora R2\\\midrule
 PID & c1 & 19:12:24 & 19:13:47\\
 Adelanto & c2 & 19:09:22 & 19:52:47\\
 Atraso & c3 & 19:10:46 & 19:19:22\\\bottomrule
 \end{tabular}\end{table}
+\par
+
+
 
 Los proyectos del emisor y el receptor incluyen los archivos de configuración de PlatformIO y el código fuente. En el emisor, \path{src/Reloj.h} define el temporizador y \path{src/controladores} contiene la implementación de cada regulador. El archivo \path{CONTROL_experimental/Codigos/ensayar_tres.py} establece la secuencia de adquisición. Los CSV conservan la repetición, el tramo, el tiempo del emisor en milisegundos, el controlador, el estado de activación, la referencia, el ángulo, el error y el PWM.
 

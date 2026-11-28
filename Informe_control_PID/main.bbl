@@ -29,6 +29,10 @@ S.~Skogestad, ``Simple analytic rules for model reduction and pid controller
 \newblock R2026b,
   \url{https://www.mathworks.com/help/control/ug/continuous-discrete-conversion-methods.html}.
 
+\bibitem{codexProyecto}
+{OpenAI}, ``Codex,'' 2026.
+\newblock Herramienta de asistencia utilizada durante el proyecto.
+
 \bibitem{webSerial}
 {MDN Web Docs}, ``Web serial api.''
   \url{https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API}.
@@ -45,9 +49,5 @@ S.~Skogestad, ``Simple analytic rules for model reduction and pid controller
 {Google}, ``Gemini (large language model),'' 2026.
 \newblock Asistente de inteligencia artificial utilizado para la revisión y
   redacción de código LaTeX.
-
-\bibitem{codexProyecto}
-{OpenAI}, ``Codex,'' 2026.
-\newblock Herramienta de asistencia utilizada durante el proyecto.
 
 \end{thebibliography}

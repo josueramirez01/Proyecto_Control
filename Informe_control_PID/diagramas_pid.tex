@@ -1,12 +1,35 @@
-\clearpage
+
 \subsubsection{Diagramas de comprobación del PID}
+Para $q=1$, la ecuación característica se factoriza como
+\begin{equation}(1+\lambda s)(1+Ls/2)=0.\end{equation}
+Los polos del modelo simplificado son
+\begin{equation}s_1=-\frac{1}{\lambda}=-1.2500,\qquad s_2=-\frac{2}{L}=-3.5797.\end{equation}
+La interconexión sin simplificar incluye los modos estables adicionales
+\begin{equation}s_3=-\frac{1}{T}=-4.1538,\qquad s_4=-\frac{2}{L}=-3.5797.\end{equation} Esta comprobación corresponde al modelo racional nominal. La simulación usa el retardo explícito y el algoritmo discreto.
+
+
 Las figuras~\ref{fig:bode_pid} y~\ref{fig:lgr_pid} se obtuvieron en MATLAB con \texttt{bode} y \texttt{rlocus}. Representan el lazo continuo incremental una vez habilitada completamente la realimentación, sin saturación. El PID se calculó mediante síntesis directa; estos diagramas verifican el modelo y no sustituyen ese procedimiento. La derivada sobre la medición conserva el denominador del lazo para referencia fija, aunque cambia la respuesta a la consigna.
+En Bode, Padé conserva el módulo del retardo, pero su fase se separa a frecuencias altas. En el LGR reducido, las estrellas rojas indican $q=1$; los modos estables cancelados no aparecen.
+
+
+\par
 \begin{figure}[!ht]\centering
 \includegraphics[width=.70\linewidth]{diagramas_control/bode_pid.pdf}
-\caption{Bode del lazo $C_{\rm PID}G$: comparación del retardo exacto con Padé de primer orden. La aproximación conserva el módulo del retardo, pero su fase se separa a frecuencias altas.}\label{fig:bode_pid}
+\caption{Bode del PID con retardo exacto y con Padé.}\label{fig:bode_pid}
 \end{figure}
+\par
+
+
+
+
+\par
 \begin{figure}[!ht]\centering
 \includegraphics[width=.70\linewidth]{diagramas_control/lgr_pid.pdf}
-\caption{LGR racional del PID al variar el multiplicador auxiliar $q$ del lazo simplificado con Padé. Las estrellas rojas indican $q=1$, con polos $-1.2500$ y $-3.5797$. Los modos estables cancelados no aparecen en este lugar reducido.}\label{fig:lgr_pid}
+\caption{LGR del lazo PID simplificado con Padé.}\label{fig:lgr_pid}
 \end{figure}
-\clearpage
+\par
+
+
+
+
+\FloatBarrier

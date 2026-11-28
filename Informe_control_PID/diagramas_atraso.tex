@@ -1,12 +1,27 @@
-\clearpage
+
 \subsubsection{Diagramas del compensador de atraso}
 La figura~\ref{fig:lgr_atraso} representa el procedimiento de ubicación de polos. Se utiliza \texttt{rlocus} sobre $G(s)(s+z)/(s+p)$, dejando $K$ como ganancia variable. Así, $K=2.977789$ sitúa los polos en $-0.80\pm j0.35$. La figura~\ref{fig:bode_atraso} verifica los márgenes: $86.94^\circ$ en el modelo nominal y $79.07^\circ$ en el alternativo. Estos resultados corresponden a modelos continuos locales; no garantizan error nulo ni sustituyen los ensayos físicos.
+En el LGR, las estrellas rojas señalan los polos de diseño; los polos y el cero de lazo abierto permanecen fijos mientras varía $K$. En Bode se conserva el retardo exacto del modelo alternativo.
+
+
+\par
 \begin{figure}[!ht]\centering
 \includegraphics[width=.70\linewidth]{diagramas_control/lgr_atraso.pdf}
-\caption{LGR del atraso construido con la condición de ángulo y magnitud. Las estrellas rojas señalan los polos de diseño para $K=2.977789$; los polos y el cero abiertos permanecen fijos mientras cambia $K$.}\label{fig:lgr_atraso}
+\caption{LGR del compensador de atraso.}\label{fig:lgr_atraso}
 \end{figure}
+\par
+
+
+
+
+\par
 \begin{figure}[!ht]\centering
 \includegraphics[width=.70\linewidth]{diagramas_control/bode_atraso.pdf}
-\caption{Bode del lazo con atraso para los dos modelos identificados, conservando el retardo exacto del modelo alternativo. La mayor ganancia a baja frecuencia mejora la corrección estática respecto del adelanto, dentro del alcance local del modelo.}\label{fig:bode_atraso}
+\caption{Bode del atraso en los dos modelos identificados.}\label{fig:bode_atraso}
 \end{figure}
-\clearpage
+\par
+
+
+
+
+\FloatBarrier

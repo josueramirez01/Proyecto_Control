@@ -16,10 +16,21 @@ G_{\rm mec}(s)&=\frac{180}{\pi}\frac{K_u/J}{s^2+(b/J)s+K_\theta/J}
 Se usaron condiciones iniciales incrementales nulas. El factor $180/\pi$ convierte la salida a grados. La relación estática teórica es $17.00/80.18\simeq0.212$ grados/cuenta. El cálculo de $K_u$ en plena escala supone proporcionalidad del par al mando. La sintonización siguiente contrasta esta pendiente con los datos próximos a la referencia e incorpora el transitorio observado del ventilador.
 
 \subsubsection{Estimación del equilibrio y del retardo efectivo}
-Para cada TXT a mando fijo se conservan las filas numéricas y se toma el tramo desde la muestra $\lfloor0.7N\rfloor+1$ hasta $N$. Con $m=N-\lfloor0.7N\rfloor$ se calcula $\bar y=\sum y_i/m$ y la desviación muestral $\sqrt{\sum(y_i-\bar y)^2/(m-1)}$. La tabla~\ref{tab:datos} presenta las cinco pruebas disponibles.
+Para cada TXT a mando fijo se conservan las filas numéricas y se toma el tramo desde la muestra $\lfloor0.7N\rfloor+1$ hasta $N$. Si $N$ es el número total de muestras y $\mathcal{W}$ el conjunto de índices del tramo final, el número de muestras conservadas, la media y la desviación muestral se calculan mediante
+\begin{align}
+m&=N-\lfloor0.7N\rfloor,\\
+\bar y&=\frac{1}{m}\sum_{i\in\mathcal{W}}y_i,\\
+s_y&=\sqrt{\frac{1}{m-1}\sum_{i\in\mathcal{W}}(y_i-\bar y)^2}.
+\end{align} La tabla~\ref{tab:datos} presenta las cinco pruebas disponibles.
+
+
+\par
 \begin{table}[ht]\centering\caption{Ángulo medido al final de cada prueba a PWM fijo.}\label{tab:datos}
 \begin{tabular}{rrrr}\toprule PWM & Muestras totales & Media ($^\circ$) & Desviación ($^\circ$)\\\midrule
 150&92&25.075&0.795\\160&124&28.534&0.464\\170&161&28.913&0.671\\180&202&31.087&1.051\\190&170&33.645&1.274\\\bottomrule\end{tabular}\end{table}
+\par
+
+
 Como comprobación adicional, el registro recuperado a 178 cuentas contiene 197 muestras. En sus últimas 60 muestras se obtuvo una media de $30.0703^\circ$ y una desviación muestral de $1.1447^\circ$. Este registro respalda la proximidad del equilibrio a 30 grados, sin modificar retrospectivamente la tabla utilizada para diseñar el PID.
 
 Los niveles de 170 y 180 encierran $30^\circ$. Al aproximar por una recta la curva entre ambos puntos se obtiene
@@ -30,9 +41,38 @@ u_0&=170+(30-28.91306)/0.217366=175.00\ {\rm cuentas}.
 \end{align}
 El emisor interpola entre los cinco puntos de la tabla, reposo y plena escala. Por encima de $54.82^\circ$ limita la prealimentación a 255. La validación de las ganancias se centra en $30^\circ$.
 
-Para la sintonización se aproxima el arranque como $G(s)=ke^{-Ls}/(1+Ts)$. La respuesta normalizada después del retardo es $f=1-\exp[-(t-L)/T]$. Por tanto $\ln(1-f)=-(t-L)/T$ y $t=L-T\ln(1-f)$. En $f_1=0.283\simeq1-e^{-1/3}$ y $f_2=0.632\simeq1-e^{-1}$ resulta $t_1\simeq L+T/3$, $t_2\simeq L+T$. La resta da $t_2-t_1\simeq 2T/3$ y, despejando,
-\begin{equation}T\simeq1.5(t_2-t_1),\qquad L\simeq t_2-T.\end{equation}
-Los TXT empiezan con una muestra de 162 cuentas. Se toma la primera fila como origen y se reconstruye el tiempo con 0.1 s nominales entre filas. Para cada fracción, el umbral angular es $y_f=y_1+f(\bar y-y_1)$. Entre las muestras consecutivas $a,b$, el instante es $t_a+0.1(y_f-y_a)/(y_b-y_a)$. Por ejemplo, a 170 cuentas el primer umbral es $0.18+0.283(28.91306-0.18)=8.311^\circ$. El cruce entre $5.45^\circ$ a 0.6 s y $12.55^\circ$ a 0.7 s ocurre a $0.6+0.1(8.311-5.45)/(12.55-5.45)=0.6403$ s. Aplicando el mismo procedimiento:
+Para la sintonización se aproxima el arranque mediante un modelo de primer orden con retardo:
+\begin{equation}G(s)=\frac{k e^{-Ls}}{1+Ts}.\end{equation}
+Aquí, $k$ es la ganancia estática, $T$ la constante de tiempo y $L$ el retardo efectivo. Para un escalón, la respuesta normalizada después del retardo satisface
+\begin{align}
+ f(t)&=1-\exp\left[-\frac{t-L}{T}\right],\qquad t\ge L,\\
+ 1-f&=\exp\left[-\frac{t-L}{T}\right],\\
+ \ln(1-f)&=-\frac{t-L}{T},\\
+ t&=L-T\ln(1-f).
+\end{align}
+Se eligen dos fracciones del cambio final y se calculan sus instantes de cruce:
+\begin{align}
+ f_1&=0.283\simeq1-e^{-1/3},& t_1&\simeq L+\frac{T}{3},\\
+ f_2&=0.632\simeq1-e^{-1},& t_2&\simeq L+T.
+\end{align}
+Al restar las dos relaciones se elimina el retardo. Despejando se obtiene
+\begin{align}
+ t_2-t_1&\simeq\frac{2T}{3},\\
+ T&\simeq1.5(t_2-t_1),\\
+ L&\simeq t_2-T.
+\end{align}
+Los TXT empiezan con una muestra de 162 cuentas. Se toma la primera fila como origen y se reconstruye el tiempo con 0.1 s nominales entre filas. Para cada fracción $f$, el umbral angular y el instante interpolado entre dos muestras consecutivas $a,b$ son
+\begin{align}
+y_f&=y_1+f(\bar y-y_1),\\
+t_f&=t_a+0.1\frac{y_f-y_a}{y_b-y_a}.
+\end{align} Por ejemplo, a 170 cuentas el primer umbral es 
+\begin{equation}
+0.18+0.283(28.91306-0.18)=8.311^\circ.
+\end{equation}
+ El cruce entre $5.45^\circ$ a 0.6 s y $12.55^\circ$ a 0.7 s ocurre a 
+\begin{equation}
+0.6+0.1(8.311-5.45)/(12.55-5.45)=0.6403\ \mathrm{s}.
+\end{equation} Aplicando el mismo procedimiento:
 \begin{align}
 (t_1,t_2)_{170}&=(0.64030,0.79413)\ {\rm s},&
 (T,L)_{170}&=(0.23075,0.56339)\ {\rm s},\\
@@ -41,7 +81,15 @@ Los TXT empiezan con una muestra de 162 cuentas. Se toma la primera fila como or
 \end{align}
 Promediar las dos estimaciones da $T=0.240744$ s y $L=0.558706$ s. El retardo efectivo incluye la puesta en movimiento del ventilador y el desfase del registro. Esta dinámica representa el arranque; la identificación con flujo establecido se desarrolla para los compensadores en las secciones siguientes.
 
-Para 170 cuentas se toman las filas numéricas 113 a 161. Para 180 cuentas se toman las filas 142 a 202. Así, $\bar y_{170}=1416.74/49=28.91306122$ y $\bar y_{180}=1896.29/61=31.08672131$. Las amplitudes respecto de las lecturas iniciales son $28.91306122-0.18=28.73306122$ y $31.08672131-0.48=30.60672131$ grados. Multiplicar cada amplitud por 0.283 y 0.632 y sumar el ángulo inicial produce los cuatro umbrales. Sus interpolaciones son
+Para 170 cuentas se toman las filas numéricas 113 a 161. Para 180 cuentas se toman las filas 142 a 202. Así, 
+\begin{equation}
+\bar y_{170}=1416.74/49=28.91306122
+\end{equation}
+ y 
+\begin{equation}
+\bar y_{180}=1896.29/61=31.08672131.
+\end{equation}
+ Las amplitudes respecto de las lecturas iniciales son $28.91306122-0.18=28.73306122$ y $31.08672131-0.48=30.60672131$ grados. Multiplicar cada amplitud por 0.283 y 0.632 y sumar el ángulo inicial produce los cuatro umbrales. Sus interpolaciones son
 \begin{align}
 t_{1,170}&=0.6+0.1(8.311456-5.45)/(12.55-5.45)=0.64030220,\\
 t_{2,170}&=0.7+0.1(18.339295-12.55)/(18.70-12.55)=0.79413487,\\
@@ -49,18 +97,34 @@ t_{1,180}&=0.6+0.1(9.141702-6.31)/(13.84-6.31)=0.63760561,\\
 t_{2,180}&=0.8+0.1(19.823448-19.64)/(23.49-19.64)=0.80476488 .
 \end{align}
 \subsubsection{Cálculo del PID filtrado}
-Se elige una respuesta objetivo $H=e^{-Ls}/(1+\lambda s)$ con $\lambda=0.80$ s, valor de diseño mayor que el retardo estimado para moderar el esfuerzo de corrección. La síntesis por modelo reducido con retardo tiene antecedentes en \cite{skoge}. De $H=CG/(1+CG)$ se despeja el regulador:
+Se elige la respuesta objetivo
+\begin{equation}H(s)=\frac{e^{-Ls}}{1+\lambda s},\qquad \lambda=0.80\ \mathrm{s}.\end{equation}
+La constante elegida es mayor que el retardo estimado para moderar el esfuerzo de corrección. Skogestad \cite{skoge} presenta un antecedente de sintonización basada en modelos reducidos con retardo. El modelo específico de esta puerta se identificó con los registros del proyecto; su comprobación experimental se presenta en resultados. La relación de lazo cerrado es
+\begin{equation}H=\frac{CG}{1+CG}.\end{equation}
+De ella se despeja el regulador:
 \begin{align}
 H+HCG&=CG,&H&=CG(1-H),\\
 C&=\frac H{G(1-H)}=\frac{1+Ts}{k(1+\lambda s-e^{-Ls})}.
 \end{align}
-Sustituimos $e^{-Ls}\simeq(1-Ls/2)/(1+Ls/2)$ (Padé de primer orden). Al multiplicar arriba y abajo por $1+Ls/2$ y expandir el denominador se obtiene
+Se sustituye el retardo por la aproximación de Padé de primer orden:
+\begin{equation}e^{-Ls}\simeq\frac{1-Ls/2}{1+Ls/2}.\end{equation}
+Al multiplicar numerador y denominador por $1+Ls/2$ y expandir el denominador se obtiene
 \begin{align}
 (1+\lambda s)(1+Ls/2)-(1-Ls/2)&=(\lambda+L)s+\lambda Ls^2/2,\\
 T_f&=\lambda L/[2(\lambda+L)]=0.164482\ {\rm s},\\
 C(s)&=\frac{1+(T+L/2)s+(TL/2)s^2}{k(\lambda+L)s(1+T_fs)}.
 \end{align}
-La forma paralela es $K_p+K_i/s+K_ds/(1+T_fs)$. Al reunir términos sobre $s(1+T_fs)$ el numerador es $K_i+(K_p+K_iT_f)s+(K_pT_f+K_d)s^2$. Igualando los coeficientes constante, lineal y cuadrático se obtiene:
+La forma paralela del PID con derivada filtrada es
+\begin{equation}C(s)=K_p+\frac{K_i}{s}+\frac{K_ds}{1+T_fs}.\end{equation}
+Al reunir los términos sobre un denominador común se obtiene
+\begin{equation}C(s)=\frac{K_i+(K_p+K_iT_f)s+(K_pT_f+K_d)s^2}{s(1+T_fs)}.\end{equation}
+La igualdad de los coeficientes constante, lineal y cuadrático exige
+\begin{align}
+K_i&=\frac{1}{k(\lambda+L)},\\
+K_p+K_iT_f&=\frac{T+L/2}{k(\lambda+L)},\\
+K_pT_f+K_d&=\frac{TL/2}{k(\lambda+L)}.
+\end{align}
+Al despejar y sustituir los valores se obtiene:
 \begin{align}
 K_i&=\frac1{0.217366(0.8+0.558706)}=3.38597\ {\rm cuentas}/(^\circ{\rm s}),\\
 K_p&=K_i(T+L/2-T_f)\notag\\
@@ -71,25 +135,45 @@ K_d&=K_iTL/2-K_pT_f\notag\\
 \end{align}
 El firmware deriva la medición con signo negativo para evitar un impulso al cambiar la referencia. La prealimentación y la habilitación progresiva modifican la respuesta a la consigna respecto de $H$.
 
-\paragraph{Verificación por lugar geométrico de las raíces.}
-MATLAB grafica el LGR al variar un multiplicador auxiliar $q\ge0$ de $CG$. Con Padé y cancelando los factores estables comunes queda $CG=(1-Ls/2)/[(\lambda+L)s(1+T_fs)]$. La ecuación $1+qCG=0$ da
+\subsubsection{Procedimiento de comprobación por lugar geométrico de las raíces}
+MATLAB grafica el LGR al variar un multiplicador auxiliar $q\ge0$ de $CG$. Con Padé y cancelando los factores estables comunes queda 
+\begin{equation}
+CG=(1-Ls/2)/[(\lambda+L)s(1+T_fs)].
+\end{equation}
+ La ecuación $1+qCG=0$ da
 \begin{equation}(\lambda+L)T_fs^2+(\lambda+L-qL/2)s+q=0.\end{equation}
-Para $q=1$ se factoriza como $(1+\lambda s)(1+Ls/2)=0$. Los polos son $-1/\lambda=-1.2500$ y $-2/L=-3.5797$. La interconexión sin simplificar incluye los modos estables adicionales $-1/T=-4.1538$ y $-2/L=-3.5797$. Esta comprobación corresponde al modelo racional nominal. La simulación usa el retardo explícito y el algoritmo discreto.
+Los polos calculados y los diagramas de comprobación se presentan en resultados.
 
 \subsubsection{Implementación y ensayo numérico}
-El sensor y el envío activo operan nominalmente cada 10 ms. Con $e_n=r-y_n$, el filtro de velocidad usa el intervalo medido:
+El sensor y el envío activo operan nominalmente cada 10 ms. El índice $n$ identifica la muestra actual; $r$ es la referencia angular solicitada y $y_n$ es el ángulo medido por el encoder, ambos en grados. Se calcula el error de seguimiento como
+\begin{equation}e_n=r-y_n.\end{equation}
+Un error positivo indica que la puerta está por debajo de la referencia. El estado $v_n$ estima la velocidad angular filtrada, en grados por segundo; $v_{n-1}$ y $y_{n-1}$ se conservan del ciclo anterior. El intervalo $\Delta t$ se mide entre actualizaciones y $T_f$ es la constante del filtro. La discretización por Euler hacia atrás produce
 \begin{equation}v_n=v_{n-1}+\frac{\Delta t}{T_f+\Delta t}
 \left(\frac{y_n-y_{n-1}}{\Delta t}-v_{n-1}\right).\end{equation}
-La tara se realiza al encender con la puerta en reposo. Al activar se reinician la integral y la velocidad y se aplica el PWM de equilibrio. El peso de realimentación es $w=\max(0,\min(1,(t-1.20)/0.40))$. A 1.20 s el modelo ha recorrido $1-\exp[-(1.20-0.559)/0.241]\simeq93\%$ del desplazamiento. Desde 1.60 s actúa el PID completo. En una primera simulación se inició la transición a 0.56 s y se obtuvo 8.45\% de sobreimpulso y 3.03 s de establecimiento. La espera adicional reduce el error que acumula el integrador durante el arranque.
+La diferencia angular dividida por el intervalo estima la velocidad sin filtrar. El factor $\Delta t/(T_f+\Delta t)$ pondera cuánto se incorpora al estado anterior; la contribución derivativa al mando es $-K_dv_n$.
+
+La tara se realiza al encender con la puerta en reposo. Al activar se reinician la integral y la velocidad y se aplica el PWM de equilibrio. El peso de realimentación es 
+\begin{equation}
+w=\max(0,\min(1,(t-1.20)/0.40)).
+\end{equation}
+ A 1.20 s, la fracción del desplazamiento recorrida según el modelo es 
+\begin{equation}
+1-\exp[-(1.20-0.559)/0.241]\simeq93\%.
+\end{equation} Desde 1.60 s actúa el PID completo.  La espera adicional reduce el error que acumula el integrador durante el arranque.
 \begin{align}
 u_*&=u_0+w(K_pe_n-K_dv_n)+I_{n-1},\\
 \delta I&=wK_i\Delta t\,e_n,\\
 I_n&=I_{n-1}+\max\{\min(0,10-u_*),\min[\delta I,\max(0,255-u_*)]\},\\
 u_n&=\operatorname{redondear}\{\max[10,\min(255,u_0+w(K_pe_n-K_dv_n)+I_n)]\}.
 \end{align}
+En estas ecuaciones, $u_0$ es el PWM de equilibrio, $w$ pondera la entrada progresiva de la realimentación, $u_*$ es el mando provisional, $\delta I$ es el incremento integral propuesto e $I_n$ es el estado integral. El mando $u_n$ se redondea y limita entre 10 y 255 cuentas durante el control activo.
+
 La integral se actualiza mediante una suma rectangular con el error de la muestra actual; el filtro de velocidad corresponde a Euler hacia atrás. Por tanto, el PID implementado no usa integración trapezoidal. Las redes de adelanto y atraso sí emplean Tustin. El incremento integral se limita al margen disponible en la dirección del error. Así el PWM puede seguir corrigiéndose al cruzar la referencia.
 
-Para reproducir el ensayo numérico se ejecuta \texttt{PID} desde la carpeta del script. Se parte de $y=0$ y mando previo cero. Con paso $h=0.01$ s se demora el mando $\mathrm{round}(L/h)=56$ pasos. La tabla estática convierte el mando demorado al ángulo objetivo $y_\infty$ y se integra exactamente el primer orden durante ese intervalo mediante $y_{n+1}=y_\infty+(y_n-y_\infty)e^{-h/T}$. La figura~\ref{fig:comparacion} muestra por separado ángulo y PWM.
-\begin{figure}[ht]\centering\includegraphics[width=.90\linewidth]{Comparacion_PID_30.png}
-\caption{Medición del PID anterior y predicción nominal del nuevo.}\label{fig:comparacion}\end{figure}
+Para reproducir el ensayo numérico se ejecuta \texttt{PID} desde la carpeta del script. Se parte de $y=0$ y mando previo cero. Con paso $h=0.01$ s se demora el mando $\mathrm{round}(L/h)=56$ pasos. La tabla estática convierte el mando demorado al ángulo objetivo $y_\infty$ y se integra exactamente el primer orden durante ese intervalo mediante 
+\begin{equation}
+y_{n+1}=y_\infty+(y_n-y_\infty)e^{-h/T}.
+\end{equation}
+ La figura~\ref{fig:comparacion} muestra por separado ángulo y PWM.
+
 
